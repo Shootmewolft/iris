@@ -63,7 +63,7 @@ fn hymt_glossary_prompt_prefixes_reference_translations() {
     let prompt = single_user_prompt(PromptProfile::HyMt, &request);
     assert_eq!(
         prompt,
-        "Reference the following translations:\nkernel translates to núcleo\nRust translates to Rust\n\nTranslate the following text into Spanish. Note that you should only output the translated result without any additional explanation:\n\nThe Rust kernel."
+        "参考下面的翻译：\nkernel 翻译成 núcleo\nRust 翻译成 Rust\n\nTranslate the following text into Spanish. Note that you should only output the translated result without any additional explanation:\n\nThe Rust kernel."
     );
 }
 
@@ -86,7 +86,7 @@ fn hymt_glossary_and_context_prompt_combines_both() {
     let prompt = single_user_prompt(PromptProfile::HyMt, &request);
     assert_eq!(
         prompt,
-        "Reference the following translations:\nkernel translates to núcleo\nRust translates to Rust\n\n[Background Information]\nAntes.\n\nPlease translate the following text into Spanish, taking the provided background information into consideration.\n\n[Source Text]\nThe kernel boots."
+        "参考下面的翻译：\nkernel 翻译成 núcleo\nRust 翻译成 Rust\n\n[Background Information]\nAntes.\n\nPlease translate the following text into Spanish, taking the provided background information into consideration.\n\n[Source Text]\nThe kernel boots."
     );
 }
 
@@ -208,7 +208,7 @@ fn hymt_instruction_follows_reference_translations_and_precedes_the_task() {
     let prompt = single_user_prompt(PromptProfile::HyMt, &request);
     assert_eq!(
         prompt,
-        "Reference the following translations:\nkernel translates to núcleo\nRust translates to Rust\n\nAdditionally, follow this request from the reader: more formal\n\nTranslate the following text into Spanish. Note that you should only output the translated result without any additional explanation:\n\nThe kernel boots."
+        "参考下面的翻译：\nkernel 翻译成 núcleo\nRust 翻译成 Rust\n\nAdditionally, follow this request from the reader: more formal\n\nTranslate the following text into Spanish. Note that you should only output the translated result without any additional explanation:\n\nThe kernel boots."
     );
 }
 
