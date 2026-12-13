@@ -1,0 +1,54 @@
+---
+source: crates/iris-pdf/tests/snapshots.rs
+assertion_line: 44
+expression: snapshot
+---
+- kind: Paragraph
+  text: "At breakfast she mentioned it to her brother, who laughed and said that the old man had probably sold the boat to someone with fewer scruples. It was a reasonable explanation, the kind that closes a conversation without opening a single door. Marta nodded, finished her coffee and walked down to the harbour anyway."
+  rect:
+    - 50.4
+    - 60.7
+    - 296.5
+    - 77.8
+- kind: Paragraph
+  text: "The Blue Heron was there, tied to its usual ring, its deck wet with the night’s condensation. The owner was there too, mending a net with the slow, deliberate movements of a man whose hands had learned the job before his memory did. He looked up, recognised her and smiled."
+  rect:
+    - 50
+    - 142.3
+    - 296.8
+    - 64
+- kind: Paragraph
+  text: "“You are up early,” he said. “Has the lighthouse finally grown tired of you?”"
+  rect:
+    - 50.4
+    - 209.9
+    - 295.4
+    - 23.5
+- kind: Paragraph
+  text: "She asked him, as lightly as she could, whether he had gone out the night before. He shook his head. He had been at his daughter’s house on the mainland until the last ferry, he said, and the boat had not moved in three days because the engine was waiting for a part that would not arrive until Thursday. To prove it, he lifted the hatch and showed her the empty space where the fuel pump should have been."
+  rect:
+    - 50
+    - 237
+    - 296.8
+    - 91.1
+- kind: Paragraph
+  text: "Marta thanked him and walked back along the quay with the uncomfortable feeling of having been told the truth about the wrong question. A boat without a fuel pump does not leave the harbour. And yet she had seen it, or something with its shape and its name painted on the bow, slipping past the point in perfect darkness."
+  rect:
+    - 50.4
+    - 332
+    - 295.2
+    - 77.4
+- kind: Heading
+  text: What the Ledger Remembered
+  rect:
+    - 67.3
+    - 421.7
+    - 182.8
+    - 10.7
+- kind: Paragraph
+  text: "That evening she did something she had never done before: she read the ledger backwards. Not the whole book, which would have taken weeks, but the last four years, page by page, looking for any other night when a boat had been seen where it could not have been. It was tedious work. Her grandfather’s handwriting was elegant but small, her father’s was hurried and full of abbreviations, and her own entries, she noticed with some embarrassment, had grown shorter and less careful with every passing season."
+  rect:
+    - 50
+    - 440.2
+    - 296.9
+    - 104.8

@@ -1,0 +1,205 @@
+@theme {
+  --color-*: initial;
+  --font-*: initial;
+  --text-*: initial;
+  --leading-*: initial;
+  --tracking-*: initial;
+  --radius-*: initial;
+  --shadow-*: initial;
+  --inset-shadow-*: initial;
+  --drop-shadow-*: initial;
+  --text-shadow-*: initial;
+  --container-*: initial;
+  --animate-*: initial;
+
+  --spacing: 4px;
+  --spacing-wick: 3px;
+  --spacing-wick-gap: 22px;
+  --spacing-control-compact: 38px;
+  --spacing-control: 44px;
+  --spacing-control-large: 48px;
+  --spacing-mode-switch: 36px;
+  --spacing-command-bar: 50px;
+  --spacing-command-bar-narrow: 44px;
+  --spacing-mode-switch-narrow: 40px;
+  --spacing-wick-gap-narrow: 20px;
+  --spacing-palette-input: 60px;
+  --spacing-setting-control: 42px;
+  --spacing-pill: 36px;
+  --spacing-number-narrow: 80px;
+  --spacing-number-regular: 100px;
+  --spacing-number-wide: 140px;
+  --spacing-readout: 52px;
+  --spacing-check: 20px;
+  --spacing-check-compact: 18px;
+  --spacing-settings-gap: 56px;
+  --spacing-setting-row: 18px;
+  --spacing-instructions: 160px;
+  --spacing-step-bar: 28px;
+  --spacing-flame-stage: 132px;
+  --spacing-theme-swatch: 56px;
+  --spacing-status-dot: 10px;
+
+  --container-reading: 66ch;
+  --container-library: 980px;
+  --container-setup: 720px;
+  --container-empty-text: 460px;
+  --container-field: 320px;
+  --container-title-bar: 620px;
+  --container-top-bar-side: 160px;
+  --container-reader-side: 220px;
+  --container-reader-side-min: 180px;
+  --container-dual: 1180px;
+  --container-palette: 680px;
+  --container-dialog: 640px;
+  --container-entry-main: 360px;
+  --container-entry-progress: 300px;
+  --container-import: 1040px;
+  --container-import-preview: 380px;
+  --container-import-steps: 420px;
+  --container-welcome: 760px;
+  --container-welcome-intro: 600px;
+  --container-welcome-promises: 960px;
+  --container-onboarding: 1040px;
+  --container-drop-zone: 860px;
+  --container-onboarding-note: 560px;
+  --container-language-select: 240px;
+  --container-hero-text: 420px;
+  --container-update-card: 420px;
+  --container-settings: 1160px;
+  --container-settings-aside: 420px;
+  --container-settings-form: 560px;
+  --container-setting-label: 220px;
+  --container-setting-control: 340px;
+
+  --radius-segment: 1px;
+  --radius-mark: 2px;
+  --radius-badge: 4px;
+  --radius-piece: 6px;
+  --radius-paper: 4px;
+  --radius-card: 8px;
+  --radius-panel: 12px;
+  --radius-update-card: 14px;
+  --radius-dialog: 16px;
+  --radius-drop-zone: 16px;
+  --radius-pill: 9999px;
+
+  --font-book: "Newsreader Variable", Georgia, serif;
+  --font-ui: "Instrument Sans", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+
+  --text-book: 20px;
+  --text-book--line-height: 1.7;
+  --text-original: 17px;
+  --text-original--line-height: 1.6;
+  --text-chapter: 44px;
+  --text-chapter--line-height: 1.1;
+  --text-chapter-narrow: 34px;
+  --text-chapter-narrow--line-height: 1.12;
+  --text-dialog-title: 38px;
+  --text-dialog-title--line-height: 1.1;
+  --text-book-row: 18px;
+  --text-book-field: 16px;
+  --text-display: 112px;
+  --text-section: 34px;
+  --text-library-title: 64px;
+  --text-library-title--line-height: 1;
+  --text-import-title: 48px;
+  --text-import-title--line-height: 1.05;
+  --text-entry-title: 30px;
+  --text-entry-title--line-height: 1.15;
+  --text-screen-title: 30px;
+  --text-card-title: 16px;
+  --text-ui-large: 15px;
+  --text-ui: 14px;
+  --text-label: 13px;
+  --text-note: 12px;
+  --text-code: 14px;
+  --text-doc-title: 17px;
+  --text-brand: 22px;
+  --text-welcome-title: 84px;
+  --text-welcome-title--line-height: 0.95;
+  --text-welcome-intro: 22px;
+  --text-welcome-intro--line-height: 1.5;
+  --text-step-title: 60px;
+  --text-step-title--line-height: 1.02;
+  --text-tier: 28px;
+  --text-tier--line-height: 1.2;
+  --text-ui-lead: 16px;
+  --text-preview-large: 24px;
+  --text-hero: 56px;
+  --text-hero--line-height: 1;
+  --text-config: 12.5px;
+  --text-config--line-height: 1.7;
+
+  --leading-tight: 1;
+  --leading-heading: 1.1;
+  --leading-title: 1.2;
+  --leading-ui: 1.5;
+  --leading-prose: 1.6;
+  --leading-book: 1.7;
+
+  --tracking-chapter: -0.8px;
+  --tracking-chapter-narrow: -0.6px;
+  --tracking-display: -3px;
+  --tracking-library-title: -1.5px;
+  --tracking-import-title: -1px;
+  --tracking-welcome-title: -2.5px;
+  --tracking-step-title: -1.5px;
+  --tracking-screen-title: -0.4px;
+  --tracking-hero: -1.2px;
+
+  --animate-flicker: flicker 1.4s ease-in-out infinite;
+
+  @keyframes flicker {
+    0%,
+    100% {
+      opacity: 1;
+    }
+    50% {
+      opacity: 0.35;
+    }
+  }
+}
+
+@theme inline {
+  --color-surface: var(--bg);
+  --color-raised: var(--raised);
+  --color-ink: var(--ink);
+  --color-ink-soft: var(--ink-soft);
+  --color-muted: var(--muted);
+  --color-rule: var(--line);
+  --color-control: var(--control-line);
+  --color-unlit: var(--unlit);
+  --color-chip: var(--chip);
+  --color-accent: var(--iris);
+  --color-accent-strong: var(--iris-strong);
+  --color-on-accent: var(--on-iris);
+  --color-soft: var(--soft);
+  --color-ember: var(--ember);
+  --color-ember-ink: var(--ember-ink);
+  --color-warn-surface: var(--warn-surface);
+  --color-warn-ink: var(--warn-ink-strong);
+  --color-error: var(--error);
+  --color-error-ink: var(--error-ink);
+  --color-success: var(--success);
+  --color-disabled: var(--disabled);
+  --color-focus: var(--focus-ring-color);
+  --color-overlay: var(--overlay);
+
+  --shadow-floating: var(--elevation);
+  --shadow-dialog: var(--dialog-elevation);
+  --shadow-notice: var(--notice-elevation);
+}
+
+:root {
+  --page-tilt: -0.6deg;
+  --control-border: 1.5px;
+  --reading-indent: calc(var(--spacing-wick) + var(--spacing-wick-gap));
+}
+
+@media (width < 640px) {
+  :root {
+    --reading-indent: calc(var(--spacing-wick) + var(--spacing-wick-gap-narrow));
+  }
+}

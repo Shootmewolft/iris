@@ -1,0 +1,1 @@
+ALTER TABLE sections ADD COLUMN condition TEXT NOT NULL DEFAULT 'read';

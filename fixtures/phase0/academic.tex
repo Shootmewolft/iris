@@ -1,0 +1,105 @@
+\documentclass[11pt,twocolumn]{article}
+\usepackage[letterpaper,top=1in,bottom=1in,left=0.9in,right=0.9in,columnsep=0.3in]{geometry}
+\usepackage{fancyhdr}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\itshape Local MT of Technical Books}
+\fancyhead[R]{\small\thepage}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{listings}
+\usepackage{booktabs}
+\usepackage{tikz}
+\usepackage{caption}
+\usepackage{amsmath}
+\usepackage{url}
+\lstset{basicstyle=\ttfamily\small,columns=fullflexible,keepspaces=true,frame=none,xleftmargin=1em,upquote=true,breaklines=true}
+\captionsetup{labelformat=empty,font=small}
+\setlength{\parskip}{0pt}
+\begin{document}
+\twocolumn[\begin{center}{\Large\bfseries Paragraph-Level Context Improves Terminology Consistency in Local Machine Translation of Technical Books\par}\vspace{0.6em}A. Rivera, J. Okafor and L. Brandt\\{\small\itshape Department of Computational Linguistics, Example University}\end{center}\begin{quote}\small\textbf{Abstract.} Small language models that run on consumer hardware are increasingly used to translate long technical documents. Sentence-level translation, however, often produces inconsistent terminology across a book: the same English term may receive three different Spanish renderings within a single chapter. We study whether supplying the previous translated paragraph as context, together with a short glossary of the terms that occur in the current paragraph, reduces this inconsistency. On a corpus of 1,200 paragraphs from six open-licence textbooks, paragraph-level context reduces terminology inconsistency by 41\% relative to a sentence-level baseline, at a cost of 18\% additional latency. Injecting only the glossary entries present in the paragraph achieves most of the benefit of injecting the full glossary while keeping prompts short.\end{quote}\vspace{1em}]
+\noindent
+
+
+\vspace{0.8em}{\large\bfseries 1 Introduction\par}\vspace{0.4em}
+
+Readers who study from technical books in a second language face a familiar trade-off. Professional translations are rare, often outdated, and sometimes of uneven quality, while general-purpose online translators require sending copyrighted text to remote services and tend to flatten specialised vocabulary. Recent open-weight models in the one-to-ten-billion-parameter range make it feasible to translate a book locally, paragraph by paragraph, while the reader is reading.
+
+
+Local translation introduces its own difficulties. Models of this size have limited context windows and limited world knowledge, and they are usually prompted one segment at a time. A consequence that readers notice quickly is terminological drift: a key concept is translated one way on page twelve and a different way on page forty, which undermines the main reason for reading a technical book in the first place.
+
+
+This paper makes three contributions. First, we define a simple, reproducible measure of terminology inconsistency for book-length translation. Second, we compare sentence-level, paragraph-level and context-augmented prompting on six textbooks. Third, we show that a selective glossary, restricted to terms that actually occur in the current paragraph, is nearly as effective as a full glossary while reducing prompt length by an order of magnitude.
+
+
+\vspace{0.8em}{\large\bfseries 2 Related Work\par}\vspace{0.4em}
+
+Document-level machine translation has a long history, from cache-based statistical models to transformer architectures that attend over several preceding sentences [1]. Terminology constraints have been studied both as hard lexical constraints during decoding and as soft hints placed in the input [2]. More recently, instruction-tuned language models have been prompted with glossaries directly, with mixed results depending on model size [3]. Our work focuses on the constrained setting of consumer hardware, where prompt length translates directly into latency that the reader can perceive.
+
+
+\vspace{0.8em}{\large\bfseries 3 Method\par}\vspace{0.4em}
+
+Let a book be a sequence of paragraphs p\_1, …, p\_n and let G be a glossary of term pairs. For a source term t that appears in k paragraphs, we collect the set of distinct target renderings R(t) observed in the translations of those paragraphs. We define the inconsistency of a translation as the average, over all glossary terms that appear at least twice, of the number of extra renderings:
+
+
+\begin{equation}
+I = \frac{1}{|T|} \sum_{t \in T} \left( |R(t)| - 1 \right)
+\end{equation}
+
+where T is the set of terms with at least two occurrences. A perfectly consistent translation has I = 0. We compare four prompting conditions: sentence-level translation without context (S), paragraph-level translation without context (P), paragraph-level translation with the previous translated paragraph as context (P+C), and the same with a selective glossary (P+C+G).
+
+
+\vspace{0.8em}{\large\bfseries 4 Experiments\par}\vspace{0.4em}
+
+We selected six textbooks published under open licences in computer science, statistics and physics, and extracted 200 paragraphs from each, discarding code listings, equations and bibliographies. Each paragraph was translated from English into Spanish with a 7-billion-parameter instruction model quantised to four bits, running on a laptop with an 8 GB graphics card. Latency was measured as wall-clock time per paragraph, including prompt processing.
+
+
+\begin{table}[h]\centering\footnotesize
+\caption{Table 1: Terminology inconsistency, latency and prompt size per condition (lower is better for the first three columns).}
+\resizebox{\columnwidth}{!}{\begin{tabular}{lccc}
+\toprule
+Condition & Inconsistency I & Latency (s) & Prompt tokens \\
+\midrule
+S & 1.37 & 2.9 & 61 \\
+P & 1.02 & 2.4 & 88 \\
+P+C & 0.81 & 2.8 & 214 \\
+P+C+G & 0.60 & 3.0 & 236 \\
+P+C+full glossary & 0.57 & 4.6 & 1,912 \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+Table 1 summarises the results. Moving from sentences to paragraphs already reduces inconsistency, because the model sees each term in a richer local context. Adding the previous paragraph helps further, mostly for pronouns and for terms introduced one paragraph earlier. The selective glossary yields the lowest inconsistency among practical conditions; injecting the full glossary improves it only marginally while increasing latency by more than half.
+
+
+\vspace{0.8em}{\large\bfseries 4.1 Error Analysis\par}\vspace{0.4em}
+
+We manually inspected 300 inconsistent term occurrences sampled uniformly across conditions. The largest group, 46\%, consisted of near-synonyms that a human translator would also consider acceptable, such as alternating between two common renderings of throughput. A further 31\% were genuine errors in which the model translated a technical term literally, ignoring its established meaning in the field. The remaining 23\% were caused by extraction problems upstream of translation: hyphenated words split across lines, running headers merged into body text, and footnote markers attached to the wrong word.
+
+
+Context helped most with the second group. When the previous paragraph already contained the established rendering, the model reused it in 78\% of cases, compared with 52\% without context. The selective glossary closed most of the remaining gap, but only when the glossary entry matched the surface form in the paragraph; plural and inflected forms were missed unless we normalised both the paragraph and the glossary before matching.
+
+
+Extraction errors are worth emphasising because no prompting strategy can recover from them. A paragraph that arrives with half of the next page's running header in its middle will be translated faithfully, header included, and readers notice immediately. In our pipeline, improving header and footer removal reduced the total number of inconsistencies more than switching from the 4-billion-parameter model to the 7-billion-parameter one.
+
+
+\vspace{0.8em}{\large\bfseries 4.2 Latency on Consumer Hardware\par}\vspace{0.4em}
+
+Readers tolerate latency only if translation stays ahead of them. At an average reading speed of about 230 words per minute for technical prose, a typical page of 400 words gives the system roughly 100 seconds before the reader turns it. All conditions except the full glossary translated an average page in under 30 seconds on our reference laptop, which leaves enough margin to prepare two or three pages ahead while the reader works through the current one. On a machine without a dedicated graphics card, the same model needed about 95 seconds per page, which is borderline; a smaller model is the better default there.
+
+
+\vspace{0.8em}{\large\bfseries 5 Discussion\par}\vspace{0.4em}
+
+Two limitations deserve mention. Our measure counts distinct renderings but does not judge whether the dominant rendering is correct, so a model that consistently mistranslates a term scores perfectly. We therefore recommend combining the measure with a small human evaluation. In addition, the textbooks we used have relatively clean layouts; scanned books or documents with complex multi-column layouts would add extraction errors that no prompting strategy can repair.
+
+
+\vspace{0.8em}{\large\bfseries 6 Conclusion\par}\vspace{0.4em}
+
+For local translation of technical books, paragraph-level prompting with the previous translated paragraph and a selective glossary is a strong default. It reduces terminological drift substantially, keeps prompts short and adds a latency cost that is small compared with the time a reader spends on a paragraph.
+
+
+\vspace{0.8em}{\large\bfseries References\par}\vspace{0.4em}{\small[1] E. Voita, R. Sennrich and I. Titov. When a good translation is wrong in context. In Proceedings of ACL, 2019.\par
+[2] G. Dinu, P. Mathur, M. Federico and Y. Al-Onaizan. Training neural machine translation to apply terminology constraints. In Proceedings of ACL, 2019.\par
+[3] Example Consortium. Prompting small language models with glossaries. Technical report, 2025.\par}
+\end{document}

@@ -1,0 +1,20 @@
+[package]
+name = "iris-pdf"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+iris-domain.workspace = true
+pdfium-render.workspace = true
+png = "0.18"
+thiserror.workspace = true
+
+[dev-dependencies]
+insta.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+
+[lints]
+workspace = true

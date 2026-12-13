@@ -1,0 +1,61 @@
+---
+source: crates/iris-pdf/tests/snapshots.rs
+assertion_line: 44
+expression: snapshot
+---
+- kind: Heading
+  text: "Chapter One: The Ledger"
+  rect:
+    - 50.4
+    - 57.4
+    - 220.8
+    - 15.5
+- kind: Paragraph
+  text: "Every evening at a quarter past six, Marta Ellery climbed the hundred and twelve steps of the northern lighthouse and opened the ledger that her grandfather had started. The book was older than the lamp itself; its spine had been rebound twice, and the first pages smelled faintly of salt, tobacco and the kind of patience that nobody teaches anymore."
+  rect:
+    - 50
+    - 88.4
+    - 296.8
+    - 77.5
+- kind: Paragraph
+  text: "She did not write much. A line for the weather, a line for the ships, and a short note about anything that seemed out of place. Her grandfather had called these notes “the small lights,” because, he said, a careful keeper notices the little flickers long before the great ones fail."
+  rect:
+    - 50.4
+    - 169.5
+    - 297
+    - 64.2
+- kind: Paragraph
+  text: "“Write what you see, not what you expect,” he had told her on the first night she was allowed to hold the pen. “Expectation is the fog that settles inside your head. The sea already has enough fog of its own.”"
+  rect:
+    - 50.4
+    - 237.5
+    - 295.2
+    - 50.5
+- kind: Paragraph
+  text: "For eleven years the advice had seemed almost too simple to matter. The ships came and went in their predictable rhythm; the fishing boats left before dawn and returned before supper; the ferry to the mainland crossed twice a day, except on Sundays and during the worst of the winter storms. Marta’s small lights were mostly about birds, broken shutters and the occasional tourist who misread the timetable."
+  rect:
+    - 50
+    - 291.7
+    - 296.8
+    - 91
+- kind: Paragraph
+  text: "Then, on a calm night in late September, she wrote a sentence that she could not explain: a fishing boat, the Blue Heron, had passed the point at nine o’clock, heading out to sea, with no lights at all. She knew the boat. She knew its owner, a cautious old man who never left harbour after sunset. And she knew, with the certainty of someone who has watched the same water for a decade, that the boat had not been in the harbour that afternoon."
+  rect:
+    - 50
+    - 386.4
+    - 296.9
+    - 104.7
+- kind: Heading
+  text: The Morning After
+  rect:
+    - 67.3
+    - 503.2
+    - 113.4
+    - 10.8
+- kind: Footnote
+  text: "In the island dialect, the expression also meant a person who remembers what others forget."
+  rect:
+    - 50.1
+    - 525.3
+    - 295.3
+    - 19

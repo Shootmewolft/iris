@@ -1,0 +1,11 @@
+/target/
+node_modules/
+.atl/
+.codegraph/
+/fixtures/private/
+*.gguf
+.env
+__pycache__/
+.agents/
+/apps/desktop/src-tauri/resources/*
+!/apps/desktop/src-tauri/resources/samples/

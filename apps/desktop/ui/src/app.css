@@ -1,0 +1,19 @@
+@import "tailwindcss";
+@import "./shared/tokens/fonts.css";
+@import "./shared/tokens/themes.css";
+@import "./shared/tokens/theme.css";
+
+@layer base {
+  html {
+    @apply bg-surface font-ui text-ui text-ink antialiased;
+  }
+
+  :focus-visible {
+    @apply outline-4 outline-focus;
+  }
+
+  button:not(:disabled),
+  [role="button"] {
+    @apply cursor-pointer;
+  }
+}

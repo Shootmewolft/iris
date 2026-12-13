@@ -1,0 +1,96 @@
+---
+source: crates/iris-pdf/tests/snapshots.rs
+assertion_line: 44
+expression: snapshot
+---
+- kind: Figure
+  text: ""
+  rect:
+    - 60.9
+    - 65.3
+    - 383.5
+    - 63.4
+- kind: Caption
+  text: "Figure 3-1. An append-only log: writes go to the end of the segment file; a read keeps the last match for its key."
+  rect:
+    - 61.2
+    - 144.3
+    - 381.6
+    - 19.2
+- kind: ListItem
+  text: A hash index keeps a dictionary from each key to the byte offset of its latest line.
+  rect:
+    - 73.4
+    - 208.1
+    - 367.6
+    - 9.2
+- kind: ListItem
+  text: "Sorted segments keep keys in order, so merging old segments is a single sequential pass."
+  rect:
+    - 73.4
+    - 227.7
+    - 369.1
+    - 21.1
+- kind: ListItem
+  text: A B-tree splits the data into fixed-size pages and is still the default in most relational databases.
+  rect:
+    - 73.4
+    - 259.3
+    - 369
+    - 21.1
+- kind: Heading
+  text: 3.3 Measuring Write Throughput
+  rect:
+    - 76.1
+    - 301.1
+    - 196.4
+    - 10.7
+- kind: Paragraph
+  text: "To compare the designs, we ran a small benchmark on a laptop with an NVMe drive, writing 64-byte values from a single thread. Treat the numbers as a sketch of the trade-offs, not as a promise: hardware, file system and access pattern all move them. Throughput is in thousands of writes per second."
+  rect:
+    - 60.8
+    - 318.2
+    - 383.5
+    - 45
+- kind: Caption
+  text: Table 3-1. Write throughput and read latency of four storage engine designs.
+  rect:
+    - 96.7
+    - 376.1
+    - 310.3
+    - 8.2
+- kind: Table
+  text: "{\"header_rows\":1,\"rows\":[[{\"text\":\"Design\"},{\"text\":\"Layout\"},{\"text\":\"Writes/s (k)\"},{\"text\":\"Read latency (ms)\"}],[{\"text\":\"Plain log\"},{\"text\":\"Unsorted file\"},{\"text\":\"410\"},{\"text\":\"38.2\"}],[{\"text\":\"Hash index\"},{\"text\":\"Log + in-memory map\"},{\"text\":\"395\"},{\"text\":\"0.04\"}],[{\"text\":\"Sorted segments\"},{\"text\":\"Merged runs\"},{\"text\":\"320\"},{\"text\":\"0.21\"}],[{\"text\":\"B-tree\"},{\"text\":\"Fixed pages\"},{\"text\":\"145\"},{\"text\":\"0.09\"}]]}"
+  rect:
+    - 86.7
+    - 395.3
+    - 330.6
+    - 66.7
+- kind: Paragraph
+  text: "The plain log wins the write race and loses every read. The B-tree pays for steady reads with slower writes, and sorted segments land in between, which is why they are popular in systems that ingest far more data than they query."
+  rect:
+    - 61.2
+    - 476.1
+    - 381.6
+    - 33.1
+- kind: Heading
+  text: 3.4 Hiding the File in a Closure
+  rect:
+    - 76.1
+    - 520.7
+    - 186.8
+    - 10.7
+- kind: Paragraph
+  text: "In languages with first-class functions it is tempting to wrap the open file in a closure and hand that closure to the rest of the program as its write path. The design is neat, but it hides when the file gets closed. In the Rust version below, the closure owns the file, so the file closes exactly when the closure is dropped."
+  rect:
+    - 61.2
+    - 537.8
+    - 382.6
+    - 45
+- kind: Code
+  text: "fn writer(path: &str) -> std::io::Result<impl FnMut(&str, &str) -> std::io::\n    Result<()>> {\n    let mut file = OpenOptions::new().create(true).append(true).open(path)?;\n    Ok(move |key, value| writeln!(file, \"{key}\\t{value}\"))\n}"
+  rect:
+    - 70.6
+    - 591.2
+    - 357.8
+    - 19.2

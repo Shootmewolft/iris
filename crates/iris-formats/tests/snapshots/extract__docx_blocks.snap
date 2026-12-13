@@ -1,0 +1,20 @@
+---
+source: crates/iris-formats/tests/extract.rs
+expression: render(&all_blocks(&fixture(DOCX)))
+---
+## section 0
+0 Heading rect=false | Tidal Gardens
+1 Paragraph rect=false | Salt marsh plants grow where the sea visits twice a day.
+2 Paragraph rect=false | Each spring the beds flood a little higher.
+3 Heading rect=false | What to plant
+4 ListItem rect=false | Sea lavender for colour.
+5 ListItem rect=false | Glasswort for the shallow beds.
+6 ListItem rect=false | Cordgrass along the outer edge.
+7 Table rect=false | {"header_rows":1,"rows":[[{"text":"Plant"},{"text":"Salt tolerance"}],[{"text":"Glasswort"},{"text":"High"}],[{"text":"Sea lavender"},{"text":"Medium"}]]}
+8 Caption rect=false | Table 1. Salt tolerance by species.
+9 Quote rect=false | The tide is a patient gardener.
+10 Code rect=false | water_level = read_gauge()
+11 Formula rect=false | h = 2t + 1
+## section 1
+0 Paragraph rect=false | A marker shows the high water line.
+1 Paragraph rect=false | Visit at low tide to see the roots.

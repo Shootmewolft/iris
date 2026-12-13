@@ -1,0 +1,22 @@
+[package]
+name = "iris-export"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+iris-domain.workspace = true
+base64 = "0.22"
+typst = "0.15.1"
+typst-layout = "0.15.1"
+typst-pdf = "0.15.1"
+typst-assets = { version = "0.15.1", features = ["fonts"] }
+zip = { version = "9.9", default-features = false, features = ["deflate-flate2-zlib-rs"] }
+
+[dev-dependencies]
+png = "0.18"
+tempfile.workspace = true
+
+[lints]
+workspace = true

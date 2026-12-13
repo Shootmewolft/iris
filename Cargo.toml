@@ -1,0 +1,76 @@
+[workspace]
+resolver = "3"
+members = ["crates/*", "apps/desktop/src-tauri"]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+license = "MIT"
+rust-version = "1.95"
+
+[workspace.dependencies]
+iris-domain = { path = "crates/iris-domain" }
+iris-app = { path = "crates/iris-app" }
+iris-pdf = { path = "crates/iris-pdf" }
+iris-store = { path = "crates/iris-store" }
+iris-engines = { path = "crates/iris-engines" }
+iris-config = { path = "crates/iris-config" }
+insta = { version = "1.49", features = ["yaml"] }
+pdfium-render = { version = "0.9.7", default-features = false, features = ["pdfium_8179", "thread_safe"] }
+reqwest = { version = "0.13", default-features = false, features = ["json"] }
+rusqlite = { version = "0.43", features = ["bundled"] }
+rusqlite_migration = "2.9"
+serde_json = "1"
+tempfile = "3.27"
+tokio = { version = "1.54", features = ["rt-multi-thread", "macros", "sync", "time", "process"] }
+tokio-util = "0.7"
+toml = "1.2"
+wiremock = "0.6"
+async-trait = "0.1"
+blake3 = "1"
+serde = { version = "1", features = ["derive"] }
+thiserror = "2"
+whatlang = "0.18"
+
+[workspace.lints.rust]
+unsafe_code = "forbid"
+
+[workspace.lints.clippy]
+unwrap_used = "deny"
+expect_used = "deny"
+
+[profile.dev.package.ocrs]
+opt-level = 3
+
+[profile.dev.package.rten]
+opt-level = 3
+
+[profile.dev.package.rten-base]
+opt-level = 3
+
+[profile.dev.package.rten-gemm]
+opt-level = 3
+
+[profile.dev.package.rten-imageproc]
+opt-level = 3
+
+[profile.dev.package.rten-onnx]
+opt-level = 3
+
+[profile.dev.package.rten-parallel]
+opt-level = 3
+
+[profile.dev.package.rten-sequence]
+opt-level = 3
+
+[profile.dev.package.rten-shape-inference]
+opt-level = 3
+
+[profile.dev.package.rten-simd]
+opt-level = 3
+
+[profile.dev.package.rten-tensor]
+opt-level = 3
+
+[profile.dev.package.rten-vecmath]
+opt-level = 3

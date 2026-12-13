@@ -1,0 +1,12 @@
+---
+source: crates/iris-pdf/tests/snapshots.rs
+assertion_line: 44
+expression: snapshot
+---
+- kind: Paragraph
+  text: "The complete example, with tests and a compaction step, lives at https://example.org/tiny-kv and is discussed again in Chapter 5."
+  rect:
+    - 61.2
+    - 103.9
+    - 385.3
+    - 21.4

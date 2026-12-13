@@ -1,0 +1,15 @@
+---
+source: crates/iris-formats/tests/extract.rs
+expression: render(&all_blocks(&fixture(MARKDOWN)))
+---
+## section 0
+0 Heading rect=false | Notes on Sourdough
+1 Paragraph rect=false | A starter is flour and water that learned to breathe.
+2 Heading rect=false | Daily routine
+3 ListItem rect=false | Feed the starter at breakfast.
+4 ListItem rect=false | Bake when it doubles.
+5 Quote rect=false | Patience is the main ingredient.
+6 Code rect=false | ratio = flour / water
+7 Table rect=false | {"header_rows":1,"rows":[[{"text":"Step"},{"text":"Hours"}],[{"text":"Rise"},{"text":"Four"}]]}
+8 Formula rect=false | r = f / w
+9 Paragraph rect=false | Bake at a high heat for a crisp crust.

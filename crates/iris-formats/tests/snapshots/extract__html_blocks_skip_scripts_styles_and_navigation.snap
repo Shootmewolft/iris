@@ -1,0 +1,14 @@
+---
+source: crates/iris-formats/tests/extract.rs
+expression: render(&all_blocks(&fixture(HTML)))
+---
+## section 0
+0 Heading rect=false | Mapping Old Trails
+1 Paragraph rect=false | Walkers once followed cairns across the high moor.
+2 ListItem rect=false | Bring a compass.
+3 ListItem rect=false | Carry water.
+4 Table rect=false | {"header_rows":1,"rows":[[{"text":"Trail"},{"text":"Miles"}],[{"text":"North ridge"},{"text":"7"}]]}
+5 Code rect=false | route = plan(start, end)
+6 Figure rect=false | Map
+7 Caption rect=false | The northern loop.
+8 Paragraph rect=false | Most of the old paths are still visible from the air. Some are not.

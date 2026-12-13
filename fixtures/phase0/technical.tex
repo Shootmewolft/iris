@@ -1,0 +1,112 @@
+\documentclass[10pt]{article}
+\usepackage[paperwidth=7in,paperheight=9.25in,top=0.85in,bottom=0.8in,left=0.85in,right=0.85in]{geometry}
+\usepackage{fancyhdr}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small Building a Tiny Key-Value Store}
+\fancyhead[R]{\small\thepage}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{listings}
+\usepackage{booktabs}
+\usepackage{tikz}
+\usepackage{caption}
+\usepackage{amsmath}
+\usepackage{url}
+\lstset{basicstyle=\ttfamily\small,columns=fullflexible,keepspaces=true,frame=none,xleftmargin=1em,upquote=true,breaklines=true}
+\captionsetup{labelformat=empty,font=small}
+\setlength{\parskip}{0pt}
+\begin{document}
+\thispagestyle{fancy}
+\noindent
+{\LARGE\bfseries Chapter 3. Writing Things Down\par}\vspace{1.2em}
+
+Every program that remembers something across restarts eventually faces the same two questions: where do the bytes go, and how do we find them again? Most of the time a mature storage engine answers both questions for us. Still, choosing and tuning that engine is much easier once you have built a toy version yourself and felt where it hurts.
+
+
+\vspace{0.8em}{\large\bfseries 3.1 A Store in Twelve Lines\par}\vspace{0.4em}
+
+Our first store keeps everything in a single text file named \texttt{kv.data}. Writing a value adds one line at the end; reading a value walks the file and remembers the last line that matched the requested key.
+
+
+\begin{lstlisting}
+import sys
+
+PATH = "kv.data"
+
+def put(key, value):
+    with open(PATH, "a") as f:
+        f.write(f"{key}\t{value}\n")
+
+def get(key):
+    found = None
+    with open(PATH) as f:
+        for line in f:
+            k, _, v = line.rstrip("\n").partition("\t")
+            if k == key:
+                found = v
+    return found
+\end{lstlisting}
+
+Calling \texttt{put("city", "Lima")} and later \texttt{put("city", "Quito")} leaves both lines in the file; \texttt{get("city")} returns the newer one because it keeps overwriting \texttt{found} until the scan ends. Nothing is ever modified in place, which makes the write path short and hard to corrupt.
+
+
+A file that only grows at the end is called a log, and the pattern is called append-only. It shows up everywhere, from database write-ahead logs to message brokers, because sequential writes are cheap on almost every kind of disk. A production storage engine adds what our toy ignores: concurrent writers, recovery from half-written lines, and compaction so the log does not grow without limit.\footnote{Here log means an ordered sequence of records that is only ever appended to, not the human-readable messages an application prints while it runs.}
+
+
+\begin{figure}[h]\centering\resizebox{\textwidth}{!}{\begin{tikzpicture}[font=\ttfamily\small]
+\foreach \x/\label in {0/a: 42,2.3/b: 17,4.6/a: 43,6.9/c: 8} {\draw[rounded corners=3pt] (\x,0) rectangle ++(2,0.8); \node at (\x+1,0.4) {\label};}
+\draw[->,thick] (9.1,0.4) -- (10.3,0.4);
+\node[anchor=west] at (0,1.15) {segment file};
+\node at (9.7,-0.3) {append};
+\end{tikzpicture}}\caption{Figure 3-1. An append-only log: writes go to the end of the segment file; a read keeps the last match for its key.}\end{figure}
+
+\vspace{0.8em}{\large\bfseries 3.2 Finding Things Faster\par}\vspace{0.4em}
+
+Writes are fast, but \texttt{get} reads the whole file every time. With a million records, every lookup touches a million lines, and doubling the data doubles the wait. The fix is an index: a second structure, derived from the log, that tells us where to look. An index never changes what the store contains, only how quickly we can answer questions about it, and every index we add makes writes a little slower because it must be kept up to date.
+
+
+\begin{itemize}
+\item A hash index keeps a dictionary from each key to the byte offset of its latest line.
+\item Sorted segments keep keys in order, so merging old segments is a single sequential pass.
+\item A B-tree splits the data into fixed-size pages and is still the default in most relational databases.
+\end{itemize}
+
+\vspace{0.8em}{\large\bfseries 3.3 Measuring Write Throughput\par}\vspace{0.4em}
+
+To compare the designs, we ran a small benchmark on a laptop with an NVMe drive, writing 64-byte values from a single thread. Treat the numbers as a sketch of the trade-offs, not as a promise: hardware, file system and access pattern all move them. Throughput is in thousands of writes per second.
+
+
+\begin{table}[h]\centering\small
+\caption{Table 3-1. Write throughput and read latency of four storage engine designs.}
+\begin{tabular}{lrrr}
+\toprule
+Design & Layout & Writes/s (k) & Read latency (ms) \\
+\midrule
+Plain log & Unsorted file & 410 & 38.2 \\
+Hash index & Log + in-memory map & 395 & 0.04 \\
+Sorted segments & Merged runs & 320 & 0.21 \\
+B-tree & Fixed pages & 145 & 0.09 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The plain log wins the write race and loses every read. The B-tree pays for steady reads with slower writes, and sorted segments land in between, which is why they are popular in systems that ingest far more data than they query.
+
+
+\vspace{0.8em}{\large\bfseries 3.4 Hiding the File in a Closure\par}\vspace{0.4em}
+
+In languages with first-class functions it is tempting to wrap the open file in a closure and hand that closure to the rest of the program as its write path. The design is neat, but it hides when the file gets closed. In the Rust version below, the closure owns the file, so the file closes exactly when the closure is dropped.
+
+
+\begin{lstlisting}
+fn writer(path: &str) -> std::io::Result<impl FnMut(&str, &str) -> std::io::Result<()>> {
+    let mut file = OpenOptions::new().create(true).append(true).open(path)?;
+    Ok(move |key, value| writeln!(file, "{key}\t{value}"))
+}
+\end{lstlisting}
+
+The complete example, with tests and a compaction step, lives at \url{https://example.org/tiny-kv} and is discussed again in Chapter 5.
+
+\end{document}

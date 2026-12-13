@@ -1,0 +1,8 @@
+---
+source: crates/iris-formats/tests/extract.rs
+expression: render(&all_blocks(&fixture(TEXT)))
+---
+## section 0
+0 Paragraph rect=false | The river was low that summer, and the ferry ran only in the mornings.
+1 Paragraph rect=false | Children waited on the stones for the bell that meant the boat was near.
+2 Paragraph rect=false | By August the water returned.

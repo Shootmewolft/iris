@@ -1,0 +1,75 @@
+---
+source: crates/iris-pdf/tests/snapshots.rs
+assertion_line: 44
+expression: snapshot
+---
+- kind: Heading
+  text: Chapter 3. Writing Things Down
+  rect:
+    - 61.2
+    - 61
+    - 283.5
+    - 15.5
+- kind: Paragraph
+  text: "Every program that remembers something across restarts eventually faces the same two questions: where do the bytes go, and how do we find them again? Most of the time a mature storage engine answers both questions for us. Still, choosing and tuning that engine is much easier once you have built a toy version yourself and felt where it hurts."
+  rect:
+    - 61.2
+    - 89.7
+    - 381.5
+    - 45
+- kind: Heading
+  text: 3.1 A Store in Twelve Lines
+  rect:
+    - 76.1
+    - 146.3
+    - 162.9
+    - 10.7
+- kind: Paragraph
+  text: Our first store keeps everything in a single text file named kv.data. Writing a value adds one line at the end; reading a value walks the file and remembers the last line that matched the requested key.
+  rect:
+    - 61.2
+    - 163.5
+    - 381.5
+    - 33.1
+- kind: Code
+  text: "import sys\n\nPATH = \"kv.data\"\n\ndef put(key, value):\n    with open(PATH, \"a\") as f:\n        f.write(f\"{key}\\t{value}\\n\")\n\ndef get(key):\n    found = None\n    with open(PATH) as f:\n        for line in f:\n            k, _, v = line.rstrip(\"\\n\").partition(\"\\t\")\n            if k == key:\n                found = v\n    return found"
+  rect:
+    - 70.6
+    - 206
+    - 258.9
+    - 171.8
+- kind: Paragraph
+  text: "Calling put(\"city\", \"Lima\") and later put(\"city\", \"Quito\") leaves both lines in the file; get(\"city\") returns the newer one because it keeps overwriting found until the scan ends. Nothing is ever modified in place, which makes the write path short and hard to corrupt."
+  rect:
+    - 61.2
+    - 386.6
+    - 381.5
+    - 45
+- kind: Paragraph
+  text: "A file that only grows at the end is called a log, and the pattern is called append-only. It shows up everywhere, from database write-ahead logs to message brokers, because sequential writes are cheap on almost every kind of disk. A production storage engine adds what our toy ignores: concurrent writers, recovery from half-written lines, and compaction so the log does not grow without limit."
+  rect:
+    - 61.2
+    - 434.5
+    - 383.2
+    - 57
+- kind: Heading
+  text: 3.2 Finding Things Faster
+  rect:
+    - 76.1
+    - 503
+    - 151.7
+    - 10.7
+- kind: Paragraph
+  text: "Writes are fast, but get reads the whole file every time. With a million records, every lookup touches a million lines, and doubling the data doubles the wait. The fix is an index: a second structure, derived from the log, that tells us where to look. An index never changes what the store contains, only how quickly we can answer questions about it, and every index we add makes writes a little slower because it must be kept up to date."
+  rect:
+    - 61.2
+    - 520.1
+    - 381.7
+    - 57
+- kind: Footnote
+  text: "Here log means an ordered sequence of records that is only ever appended to, not the human-readable messages an application prints while it runs."
+  rect:
+    - 61.2
+    - 587
+    - 381.4
+    - 16.7

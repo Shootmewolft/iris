@@ -1,0 +1,117 @@
+---
+source: crates/iris-pdf/tests/snapshots.rs
+assertion_line: 44
+expression: snapshot
+---
+- kind: Heading
+  text: Paragraph-Level Context Improves Terminology Consistency in Local Machine Translation of Technical Books
+  rect:
+    - 64.8
+    - 83.8
+    - 482
+    - 30.7
+- kind: Paragraph
+  text: "A. Rivera, J. Okafor and L. Brandt Department of Computational Linguistics, Example University"
+  rect:
+    - 169.5
+    - 124
+    - 272.5
+    - 23.4
+- kind: Heading
+  text: Abstract.
+  rect:
+    - 86.2
+    - 162.3
+    - 46.9
+    - 8.9
+- kind: Paragraph
+  text: "Small language models that run on consumer hardware are increasingly used to translate long technical documents. Sentence-level translation, however, often produces inconsistent terminology across a book: the same English term may receive three different Spanish renderings within a single chapter. We study whether supplying the previous translated paragraph as context, together with a short glossary of the terms that occur in the current paragraph, reduces this inconsistency. On a corpus of 1,200 paragraphs from six open-licence textbooks, paragraph-level context reduces terminology inconsistency by 41% relative to a sentence-level baseline, at a cost of 18% additional latency. Injecting only the glossary entries present in the paragraph achieves most of the benefit of injecting the full glossary while keeping prompts short."
+  rect:
+    - 86.6
+    - 162.2
+    - 438.7
+    - 104.7
+- kind: Heading
+  text: 1 Introduction
+  rect:
+    - 75.7
+    - 292.4
+    - 85.2
+    - 10.6
+- kind: Paragraph
+  text: "Readers who study from technical books in a second language face a familiar trade-off. Professional translations are rare, often outdated, and sometimes of uneven quality, while generalpurpose online translators require sending copyrighted text to remote services and tend to flatten specialised vocabulary. Recent open-weight models in the one-to-ten-billion-parameter range make it feasible to translate a book locally, paragraph by paragraph, while the reader is reading."
+  rect:
+    - 64.8
+    - 310.9
+    - 232
+    - 131.9
+- kind: Paragraph
+  text: "Local translation introduces its own difficulties. Models of this size have limited context windows and limited world knowledge, and they are usually prompted one segment at a time. A consequence that readers notice quickly is terminological drift: a key concept is translated one way on page twelve and a different way on page forty, which undermines the main reason for reading a technical book in the first place."
+  rect:
+    - 64.8
+    - 446.4
+    - 232.3
+    - 118.2
+- kind: Paragraph
+  text: "This paper makes three contributions. First, we define a simple, reproducible measure of terminology inconsistency for book-length translation. Second, we compare sentence-level, paragraph-level and context-augmented prompting on six textbooks. Third, we show that a selective glossary, restricted to terms that actually occur in the current paragraph, is nearly as effective as a full glossary while reducing prompt length by an order of magnitude."
+  rect:
+    - 64.4
+    - 568.4
+    - 232.7
+    - 131.8
+- kind: Heading
+  text: 2 Related Work
+  rect:
+    - 327.7
+    - 292.4
+    - 93
+    - 10.6
+- kind: Paragraph
+  text: "Document-level machine translation has a long history, from cache-based statistical models to transformer architectures that attend over several preceding sentences [1]. Terminology constraints have been studied both as hard lexical constraints during decoding and as soft hints placed in the input [2]. More recently, instruction-tuned language models have been prompted with glossaries directly, with mixed results depending on model size [3]. Our work focuses on the constrained setting of consumer hardware, where prompt length translates directly into latency that the reader can perceive."
+  rect:
+    - 316.8
+    - 311
+    - 232
+    - 172.3
+- kind: Heading
+  text: 3 Method
+  rect:
+    - 327.7
+    - 495.5
+    - 57.3
+    - 10.6
+- kind: Paragraph
+  text: "Let a book be a sequence of paragraphs p_1, …, p_n and let G be a glossary of term pairs. For a source term t that appears in k paragraphs, we collect the set of distinct target renderings R(t) observed in the translations of those paragraphs. We define the inconsistency of a translation as the average, over all glossary terms that appear at least twice, of the number of extra renderings:"
+  rect:
+    - 316.2
+    - 514.1
+    - 232.9
+    - 104.8
+- kind: Formula
+  text: I = 1 X (|R(t)| − 1)
+  rect:
+    - 377.4
+    - 632.9
+    - 109
+    - 19.1
+- kind: Formula
+  text: "|T| t∈T"
+  rect:
+    - 398.8
+    - 647.1
+    - 31.6
+    - 14.6
+- kind: Paragraph
+  text: (1)
+  rect:
+    - 534.5
+    - 639.6
+    - 13.9
+    - 10.9
+- kind: Paragraph
+  text: "where T is the set of terms with at least two occurrences. A perfectly consistent translation has I = 0. We compare four prompting conditions: sentence-level translation without context (S), paragraph-level translation without context (P), paragraph-level translation with the previous translated paragraph as context (P+C), and the same with a selective glossary (P+C+G)."
+  rect:
+    - 316.8
+    - 671.7
+    - 232.1
+    - 50.5

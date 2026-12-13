@@ -1,0 +1,20 @@
+---
+source: crates/iris-formats/tests/extract.rs
+expression: render(&all_blocks(&fixture(EPUB)))
+---
+## section 0
+0 Heading rect=false | Arrival
+1 Paragraph rect=false | The keeper climbed the ninety steps before dawn.
+2 Paragraph rect=false | Fog & salt covered the lamp room windows.
+3 ListItem rect=false | Trim the wick.
+4 ListItem rect=false | Polish the lens.
+5 Quote rect=false | Light is a promise kept every night.
+6 Figure rect=false | A tiny lamp
+7 Caption rect=false | The lamp at rest.
+## section 1
+0 Heading rect=false | Storm
+1 Paragraph rect=false | Waves reached the gallery rail by midnight.
+2 Code rect=false | log.append("wind 9")
+3 Table rect=false | {"header_rows":1,"rows":[[{"text":"Hour"},{"text":"Wind"}],[{"text":"Midnight"},{"text":"Gale"}]]}
+4 Paragraph rect=false | The barometer kept falling.
+5 Footnote rect=false | Recorded in the old logbook.

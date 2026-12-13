@@ -1,0 +1,152 @@
+[[models]]
+id = "opus-mt-en-es"
+display_name = "Opus-MT en-es"
+tier = "Basic"
+role = "primary"
+engine = "opus_mt"
+license = "Apache-2.0"
+repo = "Helsinki-NLP/opus-mt-en-es"
+revision = "fdaddf76f50fcc1583ba42f95965862a7ab30f97"
+languages = { coverage = "pairs", pairs = [{ source = "en", target = "es" }] }
+
+[[models.files]]
+name = "model.safetensors"
+size_bytes = 312062468
+sha256 = "b3ecbf954573c2fd95d05d3ad4618baf961793db0da07c2add2e8a3a6cd78d0b"
+
+[[models.files]]
+name = "config.json"
+size_bytes = 1473
+sha256 = "666ad3c2943674b6a789e311d221e44ec23e27f1bd9727930754bf773ec8e464"
+
+[[models.files]]
+name = "source.spm"
+size_bytes = 801636
+sha256 = "4dd547c24816a335e7b0b2e63376a8f1b3cbfc671eda5ab808dd44fdadaa8791"
+
+[[models.files]]
+name = "target.spm"
+size_bytes = 825924
+sha256 = "e236ee6d866b635c0142114f8647f39831f9d92534aa2aad75c942f6a78ad0e3"
+
+[[models.files]]
+name = "vocab.json"
+size_bytes = 1590040
+sha256 = "257f346d7a6b2ecceafcca8ba05648ce2fd68dfaf105fb0e913dca7198f3f6d5"
+
+[[models.files]]
+name = "tokenizer_config.json"
+size_bytes = 44
+sha256 = "9859e3f8f73e2f50ab3e5cc2de432645347432956df4772d33209a346dd97f3b"
+
+[[models]]
+id = "hy-mt2-1.8b-q4-k-m"
+display_name = "Hy-MT2 1.8B Q4_K_M"
+tier = "Medium"
+role = "primary"
+engine = "gguf"
+license = "Apache-2.0"
+repo = "tencent/Hy-MT2-1.8B-GGUF"
+revision = "6c541cd9ceb0f6ae60efb2c29fb597a498203db1"
+languages = { coverage = "multilingual" }
+
+[[models.files]]
+name = "Hy-MT2-1.8B-Q4_K_M.gguf"
+size_bytes = 1133080448
+sha256 = "dc5f44fcf1fa496ee7ad725982c0c8c553a4de00259b53af84c4b89fb0c06699"
+
+[[models]]
+id = "hy-mt2-7b-q4-k-m"
+display_name = "Hy-MT2 7B Q4_K_M"
+tier = "High"
+role = "primary"
+engine = "gguf"
+license = "Apache-2.0"
+repo = "tencent/Hy-MT2-7B-GGUF"
+revision = "0924f827befbb4f3db4cea8a07dc74fa94024662"
+languages = { coverage = "multilingual" }
+
+[[models.files]]
+name = "Hy-MT2-7B-Q4_K_M.gguf"
+size_bytes = 4624648896
+sha256 = "9f96256500f3fc1ab4d64336b58f52a949a95ad7516b0c229476eef782f9f77b"
+
+[[models]]
+id = "hy-mt2-7b-q8-0"
+display_name = "Hy-MT2 7B Q8_0"
+tier = "Max"
+role = "primary"
+engine = "gguf"
+license = "Apache-2.0"
+repo = "tencent/Hy-MT2-7B-GGUF"
+revision = "0924f827befbb4f3db4cea8a07dc74fa94024662"
+languages = { coverage = "multilingual" }
+
+[[models.files]]
+name = "HY-MT2-7B-Q8_0.gguf"
+size_bytes = 7981928896
+sha256 = "58b3ad55dd6f6fa08c695cddc34fb5f8f708a844f78ae10508071914b0ed67c0"
+
+[[models]]
+id = "qwen3.5-4b-q4-k-m"
+display_name = "Qwen3.5 4B Q4_K_M"
+tier = "Medium"
+role = "alternative"
+engine = "gguf"
+license = "Apache-2.0"
+repo = "unsloth/Qwen3.5-4B-GGUF"
+revision = "e87f176479d0855a907a41277aca2f8ee7a09523"
+languages = { coverage = "multilingual" }
+
+[[models.files]]
+name = "Qwen3.5-4B-Q4_K_M.gguf"
+size_bytes = 2740937888
+sha256 = "00fe7986ff5f6b463e62455821146049db6f9313603938a70800d1fb69ef11a4"
+
+[[models]]
+id = "qwen3.5-9b-q4-k-m"
+display_name = "Qwen3.5 9B Q4_K_M"
+tier = "High"
+role = "alternative"
+engine = "gguf"
+license = "Apache-2.0"
+repo = "unsloth/Qwen3.5-9B-GGUF"
+revision = "3885219b6810b007914f3a7950a8d1b469d598a5"
+languages = { coverage = "multilingual" }
+
+[[models.files]]
+name = "Qwen3.5-9B-Q4_K_M.gguf"
+size_bytes = 5680522464
+sha256 = "03b74727a860a56338e042c4420bb3f04b2fec5734175f4cb9fa853daf52b7e8"
+
+[[models]]
+id = "gemma-4-e4b-it-q4-0"
+display_name = "Gemma 4 E4B Q4_0"
+tier = "High"
+role = "alternative"
+engine = "gguf"
+license = "Apache-2.0"
+repo = "ggml-org/gemma-4-E4B-it-GGUF"
+revision = "8903cb408c7df39cde2ed15fac397e6d7be92951"
+languages = { coverage = "multilingual" }
+
+[[models.files]]
+name = "gemma-4-E4B-it-Q4_0.gguf"
+size_bytes = 4590807392
+sha256 = "a555b900214b477d8880e7832e0b8925e139b0159640036b09fe472b6f2097f2"
+
+[[models]]
+id = "ministral-3-14b-instruct-2512-q4-k-m"
+display_name = "Ministral 3 14B Q4_K_M"
+tier = "Max"
+role = "alternative"
+engine = "gguf"
+license = "Apache-2.0"
+repo = "mistralai/Ministral-3-14B-Instruct-2512-GGUF"
+revision = "74fac473c43357d7fb2671713608183cc72496d0"
+languages = { coverage = "multilingual" }
+
+[[models.files]]
+name = "Ministral-3-14B-Instruct-2512-Q4_K_M.gguf"
+size_bytes = 8239593024
+sha256 = "824e0f3373e69b84f2cae46fdcb9bd1ebc6ab3bfc7acc125d818b7b8178cc613"

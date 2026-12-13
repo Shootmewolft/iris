@@ -1,0 +1,13 @@
+---
+source: crates/iris-formats/tests/extract.rs
+expression: render(&all_blocks(&fixture(ODT)))
+---
+## section 0
+0 Heading rect=false | Orchard Ledger
+1 Paragraph rect=false | Apple trees need cold winters to fruit well.
+2 Paragraph rect=false | Prune in late winter, before buds swell.
+3 ListItem rect=false | Check the grafts.
+4 ListItem rect=false | Clear the fallen leaves.
+5 Table rect=false | {"header_rows":1,"rows":[[{"text":"Variety"},{"text":"Month"}],[{"text":"Russet"},{"text":"October"}]]}
+6 Code rect=false | yield = trees * 40
+7 Quote rect=false | An orchard remembers every winter.

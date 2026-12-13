@@ -1,0 +1,36 @@
+\documentclass[10pt]{article}
+\usepackage[paperwidth=7in,paperheight=9.25in,margin=0.85in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{caption}
+\captionsetup{labelformat=empty,font=small}
+\pagestyle{empty}
+\setlength{\parskip}{0pt}
+\begin{document}
+A compaction pass reads the oldest segments, keeps the newest value of every key and writes the survivors to a fresh file. The picture below shows the size of each segment before and after one pass.
+
+\begin{figure}[h]\centering
+\includegraphics[width=0.6\textwidth]{segments.png}
+\caption{Figure 4-1. Segment sizes before and after compaction.}
+\end{figure}
+
+Merging is cheap because every input is already sorted, so the pass streams through the files once. The table below groups the cost by phase; one of its rows spans every column, so it cannot be read as a simple grid.
+
+\begin{table}[h]\centering\small
+\caption{Table 4-1. Cost of one compaction pass by phase.}
+\begin{tabular}{lrr}
+\toprule
+Phase & Reads (MB) & Writes (MB) \\
+\midrule
+Scan old segments & 512 & 0 \\
+\multicolumn{3}{c}{Merging happens entirely in memory without touching the disk} \\
+Write survivors & 0 & 128 \\
+Delete inputs & 0 & 0 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+After the pass, readers switch to the new file and the old segments are deleted.
+\end{document}

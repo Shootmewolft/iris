@@ -1,0 +1,96 @@
+---
+source: crates/iris-pdf/tests/snapshots.rs
+assertion_line: 44
+expression: snapshot
+---
+- kind: Heading
+  text: 4 Experiments
+  rect:
+    - 75.7
+    - 138.1
+    - 85.3
+    - 10.5
+- kind: Paragraph
+  text: "We selected six textbooks published under open licences in computer science, statistics and physics, and extracted 200 paragraphs from each, discarding code listings, equations and bibliographies. Each paragraph was translated from English into Spanish with a 7-billion-parameter instruction model quantised to four bits, running on a laptop with an 8 GB graphics card. Latency was measured as wall-clock time per paragraph, including prompt processing."
+  rect:
+    - 64.4
+    - 156.6
+    - 232.4
+    - 131.8
+- kind: Caption
+  text: "Table 1: Terminology inconsistency, latency and prompt size per condition (lower is better for the first three columns)."
+  rect:
+    - 64.8
+    - 303.7
+    - 230.2
+    - 33.3
+- kind: Table
+  text: "{\"header_rows\":1,\"rows\":[[{\"text\":\"Condition\"},{\"text\":\"Inconsistency I\"},{\"text\":\"Latency (s)\"},{\"text\":\"Prompt tokens\"}],[{\"text\":\"S\"},{\"text\":\"1.37\"},{\"text\":\"2.9\"},{\"text\":\"61\"}],[{\"text\":\"P\"},{\"text\":\"1.02\"},{\"text\":\"2.4\"},{\"text\":\"88\"}],[{\"text\":\"P+C\"},{\"text\":\"0.81\"},{\"text\":\"2.8\"},{\"text\":\"214\"}],[{\"text\":\"P+C+G\"},{\"text\":\"0.60\"},{\"text\":\"3.0\"},{\"text\":\"236\"}],[{\"text\":\"P+C+full glossary\"},{\"text\":\"0.57\"},{\"text\":\"4.6\"},{\"text\":\"1,912\"}]]}"
+  rect:
+    - 64.1
+    - 347.7
+    - 231.8
+    - 62.7
+- kind: Paragraph
+  text: "Table 1 summarises the results. Moving from sentences to paragraphs already reduces inconsistency, because the model sees each term in a richer local context. Adding the previous paragraph helps further, mostly for pronouns and for terms introduced one paragraph earlier. The selective glossary yields the lowest inconsistency among practical conditions; injecting the full glossary improves it only marginally while increasing latency by more than half."
+  rect:
+    - 64.8
+    - 427.8
+    - 232
+    - 131.9
+- kind: Heading
+  text: 4.1 Error Analysis
+  rect:
+    - 75.7
+    - 571.8
+    - 107.4
+    - 10.7
+- kind: Paragraph
+  text: "We manually inspected 300 inconsistent term occurrences sampled uniformly across conditions. The largest group, 46%, consisted of nearsynonyms that a human translator would also consider acceptable, such as alternating between two common renderings of throughput. A further 31% were genuine errors in which the model translated a technical term literally, ignoring its established meaning in the field. The remaining 23% were caused by extraction problems upstream of translation: hyphenated words split across lines, running headers merged into body text, and footnote markers attached to the wrong word."
+  rect:
+    - 64.8
+    - 590.5
+    - 232
+    - 131.8
+- kind: Paragraph
+  text: "Context helped most with the second group. When the previous paragraph already contained the established rendering, the model reused it in 78% of cases, compared with 52% without context. The selective glossary closed most of the remaining gap, but only when the glossary entry matched the surface form in the paragraph; plural and inflected forms were missed unless we normalised both the paragraph and the glossary before matching."
+  rect:
+    - 316.2
+    - 129.5
+    - 232.9
+    - 131.9
+- kind: Paragraph
+  text: "Extraction errors are worth emphasising because no prompting strategy can recover from them. A paragraph that arrives with half of the next page’s running header in its middle will be translated faithfully, header included, and readers notice immediately. In our pipeline, improving header and footer removal reduced the total number of inconsistencies more than switching from the 4-billion-parameter model to the 7-billion-parameter one."
+  rect:
+    - 316.8
+    - 265.1
+    - 232
+    - 131.6
+- kind: Heading
+  text: 4.2 Latency on Consumer Hardware
+  rect:
+    - 327.7
+    - 408.9
+    - 212.8
+    - 10.7
+- kind: Paragraph
+  text: "Readers tolerate latency only if translation stays ahead of them. At an average reading speed of about 230 words per minute for technical prose, a typical page of 400 words gives the system roughly 100 seconds before the reader turns it. All conditions except the full glossary translated an average page in under 30 seconds on our reference laptop, which leaves enough margin to prepare two or three pages ahead while the reader works through the current one. On a machine without a dedicated graphics card, the same model needed about 95 seconds per page, which is borderline; a smaller model is the better default there."
+  rect:
+    - 316.4
+    - 427.5
+    - 232.4
+    - 185.9
+- kind: Heading
+  text: 5 Discussion
+  rect:
+    - 327.7
+    - 625.8
+    - 72.5
+    - 10.5
+- kind: Paragraph
+  text: "Two limitations deserve mention. Our measure counts distinct renderings but does not judge whether the dominant rendering is correct, so a model that consistently mistranslates a term scores perfectly. We therefore recommend combining the measure with a small human evaluation. In addition, the textbooks we used have relatively clean layouts; scanned books or documents with complex multi-column layouts would add extraction errors that no prompting strategy can repair."
+  rect:
+    - 316.4
+    - 644.2
+    - 232.7
+    - 77.7

@@ -1,0 +1,47 @@
+---
+source: crates/iris-pdf/tests/snapshots.rs
+assertion_line: 44
+expression: snapshot
+---
+- kind: Heading
+  text: 6 Conclusion
+  rect:
+    - 75.7
+    - 137.9
+    - 75.5
+    - 10.7
+- kind: Paragraph
+  text: "For local translation of technical books, paragraph-level prompting with the previous translated paragraph and a selective glossary is a strong default. It reduces terminological drift substantially, keeps prompts short and adds a latency cost that is small compared with the time a reader spends on a paragraph."
+  rect:
+    - 64.8
+    - 156.5
+    - 231.7
+    - 91.2
+- kind: Heading
+  text: References
+  rect:
+    - 75.7
+    - 259.8
+    - 62.9
+    - 10.7
+- kind: Reference
+  text: "[1] E. Voita, R. Sennrich and I. Titov. When a good translation is wrong in context. In Proceedings of ACL, 2019."
+  rect:
+    - 64.8
+    - 277
+    - 230.2
+    - 33.3
+- kind: Reference
+  text: "[2] G. Dinu, P. Mathur, M. Federico and Y. Al-Onaizan. Training neural machine translation to apply terminology constraints. In Proceedings of ACL, 2019."
+  rect:
+    - 64.8
+    - 312.9
+    - 232.1
+    - 33.4
+- kind: Reference
+  text: "[3] Example Consortium. Prompting small language models with glossaries. Technical report, 2025."
+  rect:
+    - 64.8
+    - 348.7
+    - 230.2
+    - 21.5

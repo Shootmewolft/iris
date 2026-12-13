@@ -1,0 +1,54 @@
+---
+source: crates/iris-pdf/tests/snapshots.rs
+assertion_line: 48
+expression: snapshot
+---
+- kind: Paragraph
+  text: "A compaction pass reads the oldest segments, keeps the newest value of every key and writes the survivors to a fresh file. The picture below shows the size of each segment before and after one pass."
+  rect:
+    - 61.2
+    - 64
+    - 381.2
+    - 33
+- kind: Figure
+  text: ""
+  rect:
+    - 137.5
+    - 109
+    - 229
+    - 114.5
+- kind: Caption
+  text: Figure 4-1. Segment sizes before and after compaction.
+  rect:
+    - 140.9
+    - 234.8
+    - 222.1
+    - 8.2
+- kind: Paragraph
+  text: "Merging is cheap because every input is already sorted, so the pass streams through the files once. The table below groups the cost by phase; one of its rows spans every column, so it cannot be read as a simple grid."
+  rect:
+    - 61.2
+    - 259.4
+    - 381.3
+    - 32.9
+- kind: Caption
+  text: Table 4-1. Cost of one compaction pass by phase.
+  rect:
+    - 151.8
+    - 305.5
+    - 200.2
+    - 8.2
+- kind: Figure
+  text: ""
+  rect:
+    - 117.3
+    - 324.7
+    - 269.5
+    - 66.7
+- kind: Paragraph
+  text: "After the pass, readers switch to the new file and the old segments are deleted."
+  rect:
+    - 76.1
+    - 405.8
+    - 344.4
+    - 9.2
