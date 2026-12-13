@@ -6,23 +6,13 @@ const PLATFORM = {
   LINUX: "linux",
 };
 
-const PRIMARY_LABEL = {
-  [PLATFORM.WINDOWS]: "Descargar para Windows",
-  [PLATFORM.MACOS]: "Descargar para macOS",
-  [PLATFORM.LINUX]: "Descargar para Linux",
-};
-
-const SECONDARY_LABEL = {
-  [PLATFORM.WINDOWS]: "Windows",
-  [PLATFORM.MACOS]: "macOS",
-  [PLATFORM.LINUX]: "Linux",
-};
-
 const ASSET_PREFERENCE = {
   [PLATFORM.WINDOWS]: [/x64-setup\.exe$/i, /\.msi$/i],
   [PLATFORM.MACOS]: [/aarch64\.dmg$/i, /\.dmg$/i],
   [PLATFORM.LINUX]: [/\.AppImage$/i, /\.deb$/i, /\.rpm$/i],
 };
+
+const VERSION_PLACEHOLDER = "{version}";
 
 const BUTTON_CLASS = {
   PRIMARY: "button-primary",
@@ -60,7 +50,7 @@ function highlight(container, platform) {
     const isPrimary = button === primary;
     button.classList.toggle(BUTTON_CLASS.PRIMARY, isPrimary);
     button.classList.toggle(BUTTON_CLASS.SECONDARY, !isPrimary);
-    button.textContent = isPrimary ? PRIMARY_LABEL[button.dataset.platform] : SECONDARY_LABEL[button.dataset.platform];
+    button.textContent = isPrimary ? button.dataset.labelPrimary : button.dataset.labelSecondary;
   }
   container.prepend(primary);
 }
@@ -77,8 +67,9 @@ async function linkLatestRelease(container, note) {
       button.href = asset.browser_download_url;
     }
   }
-  if (note && release.tag_name) {
-    note.firstChild.textContent = `Se actualiza sola. Versión ${release.tag_name.replace(/^v/, "")}. `;
+  const text = note?.querySelector("[data-release-text]");
+  if (text && note.dataset.versionTemplate && release.tag_name) {
+    text.textContent = note.dataset.versionTemplate.replace(VERSION_PLACEHOLDER, release.tag_name.replace(/^v/, ""));
   }
 }
 

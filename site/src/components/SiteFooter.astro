@@ -1,11 +1,18 @@
 ---
 import StarIcon from "./StarIcon.astro";
 import { AUTHOR_INITIALS, AUTHOR_NAME, AUTHOR_URL, LICENSE_URL, NEW_ISSUE_URL, REPOSITORY_URL } from "../site";
+import { copyFor, type Locale } from "../i18n";
+
+interface Props {
+  locale: Locale;
+}
+
+const copy = copyFor(Astro.props.locale);
 ---
 
 <footer class="site-footer">
-  <span class="author"><span class="avatar" aria-hidden="true">{AUTHOR_INITIALS}</span>Hecho por <a href={AUTHOR_URL}>{AUTHOR_NAME}</a></span>
-  <a class="star-link" href={REPOSITORY_URL}><StarIcon size={15} />Dale una estrella en GitHub</a>
-  <a class="plain" href={LICENSE_URL}>Licencia</a>
-  <a class="plain" href={NEW_ISSUE_URL}>Reportar un problema</a>
+  <span class="author"><span class="avatar" aria-hidden="true">{AUTHOR_INITIALS}</span>{copy.footer.madeBy} <a href={AUTHOR_URL}>{AUTHOR_NAME}</a></span>
+  <a class="star-link" href={REPOSITORY_URL}><StarIcon size={15} />{copy.footer.star}</a>
+  <a class="plain" href={LICENSE_URL}>{copy.footer.license}</a>
+  <a class="plain" href={NEW_ISSUE_URL}>{copy.footer.issue}</a>
 </footer>

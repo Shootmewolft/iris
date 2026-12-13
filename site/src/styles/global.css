@@ -235,7 +235,19 @@ h3 {
 .header-actions {
   display: flex;
   flex-wrap: wrap;
+  align-items: center;
   gap: 10px;
+}
+
+.language-link {
+  margin-inline-end: 6px;
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--ink-soft);
+}
+
+.language-link:hover {
+  color: var(--accent-strong);
 }
 
 .hero {

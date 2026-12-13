@@ -2,35 +2,43 @@
 import "../styles/global.css";
 import newsreader from "../fonts/newsreader-latin-opsz-normal.woff2?url";
 import dual from "../assets/dual.webp";
+import { DEFAULT_LOCALE, LOCALES, OPEN_GRAPH_LOCALE, SECTION_ID, copyFor, localeHome, type Locale } from "../i18n";
 
 interface Props {
-  title: string;
-  description: string;
+  locale: Locale;
 }
 
-const { title, description } = Astro.props;
+const { locale } = Astro.props;
+const copy = copyFor(locale);
 const base = import.meta.env.BASE_URL.endsWith("/") ? import.meta.env.BASE_URL : `${import.meta.env.BASE_URL}/`;
 const socialImage = new URL(dual.src, Astro.site).href;
+const alternates = LOCALES.map((alternate) => ({ locale: alternate, href: new URL(localeHome(alternate), Astro.site).href }));
+const defaultHref = new URL(localeHome(DEFAULT_LOCALE), Astro.site).href;
+const canonical = new URL(localeHome(locale), Astro.site).href;
 ---
 
 <!doctype html>
-<html lang="es">
+<html lang={locale}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>{title}</title>
-    <meta name="description" content={description} />
+    <title>{copy.meta.title}</title>
+    <meta name="description" content={copy.meta.description} />
     <meta name="theme-color" content="#f7f6f3" />
-    <meta property="og:title" content={title} />
-    <meta property="og:description" content={description} />
+    <link rel="canonical" href={canonical} />
+    {alternates.map((alternate) => <link rel="alternate" hreflang={alternate.locale} href={alternate.href} />)}
+    <link rel="alternate" hreflang="x-default" href={defaultHref} />
+    <meta property="og:title" content={copy.meta.title} />
+    <meta property="og:description" content={copy.meta.description} />
     <meta property="og:image" content={socialImage} />
+    <meta property="og:locale" content={OPEN_GRAPH_LOCALE[locale]} />
     <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self'; style-src 'self'; font-src 'self'; script-src 'self'; connect-src https://api.github.com" />
     <link rel="icon" href={`${base}favicon.svg`} type="image/svg+xml" />
     <link rel="preload" href={newsreader} as="font" type="font/woff2" crossorigin />
     <script is:inline src={`${base}downloads.js`} defer></script>
   </head>
   <body>
-    <a class="skip" href="#contenido">Saltar al contenido</a>
+    <a class="skip" href={`#${SECTION_ID.CONTENT}`}>{copy.meta.skip}</a>
     <slot />
   </body>
 </html>

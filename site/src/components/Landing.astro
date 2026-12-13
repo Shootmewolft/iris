@@ -1,0 +1,186 @@
+---
+import { Image } from "astro:assets";
+import Base from "../layouts/Base.astro";
+import Flame from "./Flame.astro";
+import PageCard from "./PageCard.astro";
+import SiteFooter from "./SiteFooter.astro";
+import SiteHeader from "./SiteHeader.astro";
+import dual from "../assets/dual.webp";
+import { FLAME_COLOR, LATEST_RELEASE_URL, PLATFORM, RELEASES_URL, REPOSITORY_URL, SURFACE_COLOR } from "../site";
+import { SECTION_ID, copyFor, type Locale } from "../i18n";
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const copy = copyFor(locale);
+
+const downloads = [
+  { platform: PLATFORM.WINDOWS, primary: true },
+  { platform: PLATFORM.MACOS, primary: false },
+  { platform: PLATFORM.LINUX, primary: false },
+];
+
+const FIRST_QUESTION = 0;
+---
+
+<Base locale={locale}>
+  <div class="wrap">
+    <SiteHeader locale={locale} />
+  </div>
+
+  <main id={SECTION_ID.CONTENT}>
+    <div class="wrap">
+      <section class="hero">
+        <div class="hero-copy">
+          <h1>{copy.hero.title}</h1>
+          <p class="lead">{copy.hero.lead}</p>
+          <div class="actions">
+            <a class="button button-primary button-large" href={`#${SECTION_ID.DOWNLOAD}`}>{copy.hero.download}</a>
+            <a class="button button-secondary button-large" href={REPOSITORY_URL}>{copy.hero.code}</a>
+          </div>
+          <span class="note">{copy.hero.note}</span>
+        </div>
+        <PageCard locale={locale} />
+      </section>
+
+      <section class="essentials" aria-label={copy.essentialsLabel}>
+        {
+          copy.essentials.map((item) => (
+            <div class="essential">
+              <span class="wick" />
+              <div>
+                <h2>{item.title}</h2>
+                <p>{item.body}</p>
+              </div>
+            </div>
+          ))
+        }
+      </section>
+    </div>
+
+    <section id={SECTION_ID.HOW} class="band">
+      <div class="wrap how">
+        <h2 class="display">{copy.how.title}</h2>
+        <ol class="steps">
+          {
+            copy.how.steps.map((step, index) => (
+              <li class="step">
+                <span class="number" aria-hidden="true">{index + 1}</span>
+                <h3>{step.title}</h3>
+                <p>{step.body}</p>
+              </li>
+            ))
+          }
+        </ol>
+        <div class="showcase">
+          <figure>
+            <Image src={dual} alt={copy.how.imageAlt} loading="lazy" />
+          </figure>
+          <p class="note">{copy.how.imageNote}</p>
+        </div>
+      </div>
+    </section>
+
+    <div class="wrap">
+      <section class="study">
+        <div class="study-intro">
+          <h2 class="display">{copy.study.title}</h2>
+          <p>{copy.study.lead}</p>
+        </div>
+        <ul class="features">
+          {
+            copy.study.features.map((feature) => (
+              <li>
+                <strong>{feature.title}</strong>
+                <span>{feature.body}</span>
+              </li>
+            ))
+          }
+        </ul>
+      </section>
+    </div>
+
+    <section id={SECTION_ID.PRIVACY} class="night">
+      <div class="wrap privacy">
+        <Flame class="privacy-logo" size={200} color={FLAME_COLOR.NIGHT} core={SURFACE_COLOR.NIGHT} />
+        <div class="privacy-copy">
+          <h2 class="display">{copy.privacy.title}</h2>
+          <div class="promises">
+            {
+              copy.privacy.promises.map((promise) => (
+                <p>
+                  <strong>{promise.title}</strong> {promise.body}
+                </p>
+              ))
+            }
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="wrap">
+      <section id={SECTION_ID.REQUIREMENTS} class="tiers-section">
+        <div class="tiers-intro">
+          <h2 class="display">{copy.tiers.title}</h2>
+          <p>{copy.tiers.lead}</p>
+        </div>
+        <ul class="tiers">
+          {
+            copy.tiers.items.map((tier) => (
+              <li class="tier">
+                <div class="flame">
+                  <Flame size={tier.flame} color={FLAME_COLOR.ACCENT} />
+                </div>
+                <h3>{tier.title}</h3>
+                <p>{tier.body}</p>
+              </li>
+            ))
+          }
+        </ul>
+      </section>
+
+      <section id={SECTION_ID.QUESTIONS} class="faq">
+        <h2 class="serif">{copy.questions.title}</h2>
+        <div>
+          {
+            copy.questions.items.map((item, index) => (
+              <details open={index === FIRST_QUESTION}>
+                <summary>{item.question}</summary>
+                <p>{item.answer}</p>
+              </details>
+            ))
+          }
+        </div>
+      </section>
+    </div>
+
+    <section id={SECTION_ID.DOWNLOAD} class="band">
+      <div class="wrap download">
+        <Flame size={80} color={FLAME_COLOR.ACCENT} core={SURFACE_COLOR.WHITE} />
+        <h2>{copy.download.title}</h2>
+        <div class="actions" data-downloads>
+          {
+            downloads.map((download) => (
+              <a
+                class:list={["button", "button-large", download.primary ? "button-primary" : "button-secondary"]}
+                data-platform={download.platform}
+                data-label-primary={copy.download.primary[download.platform]}
+                data-label-secondary={copy.download.secondary[download.platform]}
+                href={LATEST_RELEASE_URL}
+              >
+                {download.primary ? copy.download.primary[download.platform] : copy.download.secondary[download.platform]}
+              </a>
+            ))
+          }
+        </div>
+        <span class="note" data-release-note data-version-template={copy.download.noteWithVersion}><span data-release-text>{copy.download.note}</span> <a href={RELEASES_URL}>{copy.download.allReleases}</a>.</span>
+      </div>
+    </section>
+  </main>
+
+  <div class="wrap">
+    <SiteFooter locale={locale} />
+  </div>
+</Base>

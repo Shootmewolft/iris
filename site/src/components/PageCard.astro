@@ -1,22 +1,32 @@
-<div class="page-card" role="img" aria-label="Ejemplo de Iris traduciendo un párrafo mientras lees">
-  <span class="source">Foundations of Data Systems, página 42</span>
+---
+import { copyFor, type Locale } from "../i18n";
+
+interface Props {
+  locale: Locale;
+}
+
+const { card } = copyFor(Astro.props.locale);
+---
+
+<div class="page-card" role="img" aria-label={card.label}>
+  <span class="source">{card.source}</span>
   <div class="paragraph">
     <span class="wick"></span>
-    <p>Un sistema de almacenamiento hace dos cosas: guarda los datos que le das y te los devuelve cuando se los pides.</p>
+    <p>{card.done}</p>
   </div>
   <div class="paragraph">
     <span class="wick wick-igniting"></span>
     <div class="swap">
-      <p class="before" lang="en">To choose a storage engine well, it helps to understand what happens under the hood.</p>
-      <p class="after">Para elegir bien un motor de almacenamiento, conviene entender qué ocurre por dentro.</p>
+      <p class="before" lang={card.sourceLang}>{card.before}</p>
+      <p class="after">{card.after}</p>
     </div>
   </div>
   <div class="paragraph">
     <span class="wick wick-busy"></span>
-    <p class="pending" lang="en">Many databases rely on a log, an append-only file.</p>
+    <p class="pending" lang={card.sourceLang}>{card.busy}</p>
   </div>
   <div class="paragraph">
     <span class="wick wick-waiting"></span>
-    <p class="pending" lang="en">An index is an additional structure derived from the data.</p>
+    <p class="pending" lang={card.sourceLang}>{card.waiting}</p>
   </div>
 </div>
