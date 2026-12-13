@@ -44,10 +44,15 @@ function lastIndexAtOrBefore(headings: readonly PlacedHeading[], section: number
   return found;
 }
 
+function chapterIndexFor(headings: readonly PlacedHeading[], section: number): number {
+  const startingHere = headings.findIndex((heading) => heading.section === section);
+  return startingHere === NOT_FOUND ? lastIndexAtOrBefore(headings, section) : startingHere;
+}
+
 export function currentChapter(sections: readonly SectionOverviewDto[], currentPage: number): ReaderChapter | undefined {
   const headings = placedHeadings(sections);
   const currentSection = currentPage - PAGE_OFFSET;
-  const index = lastIndexAtOrBefore(headings, currentSection);
+  const index = chapterIndexFor(headings, currentSection);
   const start = headings[index];
   const finalSection = sections[sections.length - LAST_OFFSET]?.section;
   if (start === undefined || finalSection === undefined) {

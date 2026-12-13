@@ -57,6 +57,13 @@ describe("currentChapter", () => {
     expect(currentChapter(sections, 6)).toEqual({ number: 3, title: "Encoding", firstSection: 4, lastSection: 5, translated: false });
   });
 
+  it("is the first chapter that starts on a page holding several headings", () => {
+    const shared = [section(0, DONE, [heading(1, "Chapter One", "Capítulo uno"), heading(5, "The Morning After", "A la mañana siguiente")]), section(1, PENDING)];
+
+    expect(currentChapter(shared, 1)).toEqual({ number: 1, title: "Capítulo uno", firstSection: 0, lastSection: 0, translated: true });
+    expect(currentChapter(shared, 2)?.title).toBe("A la mañana siguiente");
+  });
+
   it("is translated when every page of the chapter is", () => {
     expect(currentChapter(sections, 2)?.translated).toBe(true);
   });
@@ -65,8 +72,8 @@ describe("currentChapter", () => {
     expect(currentChapter([section(0, DONE), section(1, DONE, [heading(3, "Intro")])], 1)).toBeUndefined();
   });
 
-  it("ends on its own page when the next heading shares it", () => {
+  it("is the later chapter on the pages after a shared page", () => {
     const shared = [section(0, DONE, [heading(1, "One"), heading(2, "Two")]), section(1, DONE)];
-    expect(currentChapter(shared, 1)).toEqual({ number: 2, title: "Two", firstSection: 0, lastSection: 1, translated: true });
+    expect(currentChapter(shared, 2)).toEqual({ number: 2, title: "Two", firstSection: 0, lastSection: 1, translated: true });
   });
 });
