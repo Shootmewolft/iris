@@ -1,7 +1,7 @@
 {
   "$schema": "https://schema.tauri.app/config/2",
   "productName": "Iris",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "identifier": "app.iris.reader",
   "build": {
     "devUrl": "http://localhost:1420",
@@ -46,6 +46,9 @@
     },
     "license": "MIT",
     "category": "Education",
+    "macOS": {
+      "signingIdentity": "-"
+    },
     "shortDescription": "Read documents translated by AI models on your own computer."
   },
   "plugins": {

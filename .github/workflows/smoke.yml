@@ -86,7 +86,7 @@ jobs:
           hdiutil detach /Volumes/Iris
           xattr -w com.apple.quarantine "0081;$(printf %x "$(date +%s)");Safari;" /Applications/Iris.app
           codesign -dv --verbose=2 /Applications/Iris.app 2>&1 || true
-          codesign --verify --deep --strict /Applications/Iris.app && echo "signature intact" || echo "signature broken"
+          codesign --verify --deep --strict /Applications/Iris.app
           spctl -a -vv /Applications/Iris.app 2>&1 || true
           xattr -dr com.apple.quarantine /Applications/Iris.app
           find /Applications/Iris.app -type f | sed 's|/Applications/||'

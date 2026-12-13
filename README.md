@@ -100,7 +100,7 @@ Download the installer for your system from the **[latest release](https://githu
 The installer is about **60 MB**. The first time you open Iris, it checks your hardware and recommends a model to download (see below). Updates arrive from inside the app.
 
 > [!NOTE]
-> Builds are not code-signed by Apple or Microsoft yet. On macOS, right-click the app and choose **Open** the first time. On Windows, choose **More info → Run anyway** in SmartScreen.
+> Builds are not code-signed by Apple or Microsoft yet. On macOS, open Iris once, then go to **System Settings → Privacy & Security** and choose **Open Anyway**. On Windows, choose **More info → Run anyway** in SmartScreen.
 
 ## Pick a model
 
