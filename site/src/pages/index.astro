@@ -1,0 +1,225 @@
+---
+import { Image } from "astro:assets";
+import Base from "../layouts/Base.astro";
+import Flame from "../components/Flame.astro";
+import PageCard from "../components/PageCard.astro";
+import SiteFooter from "../components/SiteFooter.astro";
+import SiteHeader from "../components/SiteHeader.astro";
+import dual from "../assets/dual.webp";
+import { FLAME_COLOR, LATEST_RELEASE_URL, PLATFORM, RELEASES_URL, REPOSITORY_URL, SURFACE_COLOR } from "../site";
+
+const essentials = [
+  { title: "Privacidad total", body: "Tus documentos, el texto y las traducciones nunca salen de tu equipo." },
+  { title: "Funciona sin internet", body: "Solo lo necesitas una vez, para descargar la app y el modelo." },
+  { title: "Traduce mientras lees", body: "Empieza por la página que tienes delante y va unas páginas por delante de ti." },
+];
+
+const steps = [
+  { title: "Abre un PDF, Word o EPUB", body: "Arrástralo a la ventana. Se abre al instante, también si es un libro escaneado." },
+  { title: "Iris traduce por delante", body: "Traduce primero la página que lees y prepara las siguientes. Lo traducido se guarda y no se repite." },
+  { title: "Lee, corrige y exporta", body: "Toca un párrafo para ver el original, fija términos en tu glosario y llévate el documento a EPUB, PDF, HTML o Markdown." },
+];
+
+const features = [
+  { title: "Glosario global y por documento", body: "Cada término se traduce siempre igual." },
+  { title: "Edita cualquier párrafo", body: "Tu versión se respeta aunque cambies de modelo." },
+  { title: "Modo doble", body: "Original y traducción, lado a lado, sincronizados." },
+  { title: "Libros escaneados", body: "Reconoce el texto con OCR y marca los párrafos dudosos." },
+  { title: "PDF, Word, EPUB y más", body: "También ODT, Markdown, HTML y texto plano." },
+  { title: "Tus propios modelos", body: "Usa los de Iris o conecta LM Studio y Ollama." },
+  { title: "Claro, sepia y oscuro", body: "Tipografía de libro pensada para leer horas." },
+  { title: "Todo configurable", body: "Rutas, GPU, instrucciones al modelo, en un config.toml." },
+];
+
+const promises = [
+  { title: "Sin cuentas.", body: "Abres la app y lees; no hay registro." },
+  { title: "Sin servidores.", body: "La IA corre en tu GPU o tu procesador." },
+  { title: "Sin rastreo del contenido.", body: "Iris no envía nada de lo que lees." },
+  { title: "Código abierto.", body: "Cualquiera puede revisar lo que hace." },
+];
+
+const tiers = [
+  { name: "Básico", flame: 48, body: "Cualquier equipo con 8 GB de RAM. Rápido y algo literal; solo del inglés al español." },
+  { name: "Medio", flame: 70, body: "GPU integrada y 16 GB de RAM. Prosa natural." },
+  { name: "Alto", flame: 94, body: "GPU con 8 GB de VRAM o Mac con chip M. Estilo de libro." },
+  { name: "Máximo", flame: 118, body: "GPU con 12 GB de VRAM o Mac con 32 GB. La mejor calidad en local." },
+];
+
+const questions = [
+  { question: "¿Es gratis?", answer: "Sí. Iris es de código abierto con licencia MIT, y los modelos que recomienda también son abiertos." },
+  { question: "¿Necesito internet?", answer: "Solo para descargar la app y el modelo. Después funciona sin conexión." },
+  { question: "¿Qué idiomas traduce?", answer: "Traduce a español, inglés, francés, alemán, portugués e italiano, desde decenas de idiomas de origen. El nivel Básico solo traduce del inglés al español." },
+  { question: "¿Qué tan buena es la traducción?", answer: "Depende del nivel que permita tu equipo. En todos puedes corregir párrafos y fijar términos en el glosario." },
+  { question: "¿Sirve con libros escaneados?", answer: "Sí. Iris reconoce el texto de cada página con OCR, marca los párrafos que leyó con poca confianza y luego los traduce." },
+  { question: "¿Cuánto pesa?", answer: "El instalador pesa unos 60 MB. El modelo se descarga aparte, desde la app: entre 300 MB y 8 GB según el nivel." },
+];
+
+const downloads = [
+  { platform: PLATFORM.WINDOWS, label: "Descargar para Windows", primary: true },
+  { platform: PLATFORM.MACOS, label: "macOS", primary: false },
+  { platform: PLATFORM.LINUX, label: "Linux", primary: false },
+];
+
+const FIRST_QUESTION = 0;
+---
+
+<Base
+  title="Iris · Lee cualquier documento en tu idioma"
+  description="Iris traduce libros, artículos e informes mientras los lees, con una IA que corre en tu equipo. Sin cuentas, sin nube y sin internet."
+>
+  <div class="wrap">
+    <SiteHeader />
+  </div>
+
+  <main id="contenido">
+    <div class="wrap">
+      <section class="hero">
+        <div class="hero-copy">
+          <h1>Lee cualquier documento en tu idioma</h1>
+          <p class="lead">Iris traduce libros, artículos e informes mientras los lees, con una IA que corre en tu equipo. Sin cuentas, sin nube y sin internet.</p>
+          <div class="actions">
+            <a class="button button-primary button-large" href="#descargar">Descargar gratis</a>
+            <a class="button button-secondary button-large" href={REPOSITORY_URL}>Ver el código en GitHub</a>
+          </div>
+          <span class="note">Para Windows, macOS y Linux. Código abierto.</span>
+        </div>
+        <PageCard />
+      </section>
+
+      <section class="essentials" aria-label="Lo esencial">
+        {
+          essentials.map((item) => (
+            <div class="essential">
+              <span class="wick" />
+              <div>
+                <h2>{item.title}</h2>
+                <p>{item.body}</p>
+              </div>
+            </div>
+          ))
+        }
+      </section>
+    </div>
+
+    <section id="como" class="band">
+      <div class="wrap how">
+        <h2 class="display">Abres un documento y empiezas a leer</h2>
+        <ol class="steps">
+          {
+            steps.map((step, index) => (
+              <li class="step">
+                <span class="number" aria-hidden="true">{index + 1}</span>
+                <h3>{step.title}</h3>
+                <p>{step.body}</p>
+              </li>
+            ))
+          }
+        </ol>
+        <div class="showcase">
+          <figure>
+            <Image src={dual} alt="Iris en modo doble: la página original del PDF a la izquierda y su traducción al español a la derecha." loading="lazy" />
+          </figure>
+          <p class="note">El modo doble muestra la página original junto a su traducción, con el desplazamiento sincronizado.</p>
+        </div>
+      </div>
+    </section>
+
+    <div class="wrap">
+      <section class="study">
+        <div class="study-intro">
+          <h2 class="display">Hecho para estudiar, no solo para leer</h2>
+          <p>La traducción es tuya: la ajustas, la fijas y la reutilizas en todos tus documentos.</p>
+        </div>
+        <ul class="features">
+          {
+            features.map((feature) => (
+              <li>
+                <strong>{feature.title}</strong>
+                <span>{feature.body}</span>
+              </li>
+            ))
+          }
+        </ul>
+      </section>
+    </div>
+
+    <section id="privacidad" class="night">
+      <div class="wrap privacy">
+        <Flame class="privacy-logo" size={200} color={FLAME_COLOR.NIGHT} core={SURFACE_COLOR.NIGHT} />
+        <div class="privacy-copy">
+          <h2 class="display">Tus documentos nunca salen de tu equipo</h2>
+          <div class="promises">
+            {
+              promises.map((promise) => (
+                <p>
+                  <strong>{promise.title}</strong> {promise.body}
+                </p>
+              ))
+            }
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="wrap">
+      <section id="requisitos" class="tiers-section">
+        <div class="tiers-intro">
+          <h2 class="display">Funciona en tu equipo, tal como es</h2>
+          <p>Iris revisa tu equipo y te recomienda un nivel. Con más potencia, más natural suena la traducción.</p>
+        </div>
+        <ul class="tiers">
+          {
+            tiers.map((tier) => (
+              <li class="tier">
+                <div class="flame">
+                  <Flame size={tier.flame} color={FLAME_COLOR.ACCENT} />
+                </div>
+                <h3>{tier.name}</h3>
+                <p>{tier.body}</p>
+              </li>
+            ))
+          }
+        </ul>
+      </section>
+
+      <section id="preguntas" class="faq">
+        <h2 class="serif">Preguntas</h2>
+        <div>
+          {
+            questions.map((item, index) => (
+              <details open={index === FIRST_QUESTION}>
+                <summary>{item.question}</summary>
+                <p>{item.answer}</p>
+              </details>
+            ))
+          }
+        </div>
+      </section>
+    </div>
+
+    <section id="descargar" class="band">
+      <div class="wrap download">
+        <Flame size={80} color={FLAME_COLOR.ACCENT} core={SURFACE_COLOR.WHITE} />
+        <h2>Enciende tu primer documento</h2>
+        <div class="actions" data-downloads>
+          {
+            downloads.map((download) => (
+              <a
+                class:list={["button", "button-large", download.primary ? "button-primary" : "button-secondary"]}
+                data-platform={download.platform}
+                href={LATEST_RELEASE_URL}
+              >
+                {download.label}
+              </a>
+            ))
+          }
+        </div>
+        <span class="note" data-release-note>Se actualiza sola. <a href={RELEASES_URL}>Ver todas las versiones</a>.</span>
+      </div>
+    </section>
+  </main>
+
+  <div class="wrap">
+    <SiteFooter />
+  </div>
+</Base>

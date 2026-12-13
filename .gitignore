@@ -9,3 +9,5 @@ __pycache__/
 .agents/
 /apps/desktop/src-tauri/resources/*
 !/apps/desktop/src-tauri/resources/samples/
+/site/dist/
+/site/.astro/

@@ -1,0 +1,26 @@
+---
+import Flame from "./Flame.astro";
+import StarIcon from "./StarIcon.astro";
+import { FLAME_COLOR, REPOSITORY_URL, SURFACE_COLOR } from "../site";
+
+const sections = [
+  { href: "#como", label: "Cómo funciona" },
+  { href: "#privacidad", label: "Privacidad" },
+  { href: "#requisitos", label: "Requisitos" },
+  { href: "#preguntas", label: "Preguntas" },
+];
+---
+
+<header class="site-header">
+  <a class="brand" href={import.meta.env.BASE_URL} aria-label="Iris, inicio">
+    <Flame size={32} color={FLAME_COLOR.ACCENT} core={SURFACE_COLOR.PAPER} />
+    <span>Iris</span>
+  </a>
+  <nav class="site-nav" aria-label="Secciones">
+    {sections.map((section) => <a href={section.href}>{section.label}</a>)}
+  </nav>
+  <div class="header-actions">
+    <a class="button button-secondary" href={REPOSITORY_URL}><StarIcon size={16} />Estrella en GitHub</a>
+    <a class="button button-primary" href="#descargar">Descargar</a>
+  </div>
+</header>
