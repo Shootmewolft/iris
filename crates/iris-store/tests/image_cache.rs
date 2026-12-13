@@ -1,8 +1,10 @@
 #![allow(clippy::unwrap_used, clippy::expect_used)]
 
+use std::fs::{self, File};
 use std::path::Path;
 use std::sync::Arc;
 use std::sync::atomic::{AtomicUsize, Ordering};
+use std::time::{Duration, SystemTime};
 
 use iris_domain::document::Rect;
 use iris_domain::library::{DocumentPassword, RenderedPage};
@@ -12,6 +14,7 @@ use iris_store::image_cache::CachedRenderer;
 const WIDTH: u32 = 800;
 const PNG_BYTES: usize = 1000;
 const ROOM_FOR_TWO_PAGES: u64 = 2100;
+const CLOCK_AHEAD_SECS: u64 = 3600;
 
 #[derive(Default)]
 struct CountingRenderer {
@@ -208,6 +211,47 @@ fn the_least_recently_used_page_leaves_when_the_limit_is_reached() {
     assert_eq!(setup.inner.count(), 3);
     setup
         .cache
+        .render_section(&setup.book, 1, WIDTH, None)
+        .unwrap();
+    assert_eq!(setup.inner.count(), 4);
+}
+
+#[test]
+fn recency_holds_when_stored_pages_carry_the_same_future_time() {
+    let setup = setup(Some(ROOM_FOR_TWO_PAGES));
+    setup
+        .cache
+        .render_section(&setup.book, 0, WIDTH, None)
+        .unwrap();
+    setup
+        .cache
+        .render_section(&setup.book, 1, WIDTH, None)
+        .unwrap();
+    let ahead = SystemTime::now() + Duration::from_secs(CLOCK_AHEAD_SECS);
+    for entry in fs::read_dir(&setup.cache_dir).unwrap() {
+        let file = File::options()
+            .write(true)
+            .open(entry.unwrap().path())
+            .unwrap();
+        file.set_modified(ahead).unwrap();
+    }
+    let reopened = CachedRenderer::new(
+        setup.inner.clone(),
+        setup.cache_dir.clone(),
+        Some(ROOM_FOR_TWO_PAGES),
+    );
+
+    reopened
+        .render_section(&setup.book, 0, WIDTH, None)
+        .unwrap();
+    reopened
+        .render_section(&setup.book, 2, WIDTH, None)
+        .unwrap();
+    reopened
+        .render_section(&setup.book, 0, WIDTH, None)
+        .unwrap();
+    assert_eq!(setup.inner.count(), 3);
+    reopened
         .render_section(&setup.book, 1, WIDTH, None)
         .unwrap();
     assert_eq!(setup.inner.count(), 4);
