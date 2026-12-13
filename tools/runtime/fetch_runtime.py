@@ -132,7 +132,8 @@ def install_pdfium(root: Path) -> None:
         raise SystemExit("pdfium library not found")
     shutil.copy2(libraries[0], PDFIUM_DIR / libraries[0].name)
     for license_file in root.glob(f"{LICENSE_PREFIX}*"):
-        shutil.copy2(license_file, PDFIUM_DIR / f"PDFIUM-{license_file.name}")
+        if license_file.is_file():
+            shutil.copy2(license_file, PDFIUM_DIR / f"PDFIUM-{license_file.name}")
 
 
 def install_llama(root: Path) -> None:

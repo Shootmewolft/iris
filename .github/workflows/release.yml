@@ -20,7 +20,7 @@ jobs:
             args: ""
           - os: macos-latest
             args: "--target aarch64-apple-darwin"
-          - os: macos-13
+          - os: macos-15-intel
             args: "--target x86_64-apple-darwin"
     runs-on: ${{ matrix.os }}
     env:
@@ -54,8 +54,8 @@ jobs:
           TAURI_SIGNING_PRIVATE_KEY: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY }}
           TAURI_SIGNING_PRIVATE_KEY_PASSWORD: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY_PASSWORD }}
         with:
-          projectPath: apps/desktop/ui
-          tauriScript: pnpm exec tauri
+          projectPath: apps/desktop
+          tauriScript: pnpm -C ui exec tauri
           tagName: ${{ github.ref_name }}
           releaseName: Iris ${{ github.ref_name }}
           releaseDraft: true
