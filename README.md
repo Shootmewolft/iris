@@ -14,7 +14,7 @@ with AI models that run entirely on your computer. No account, no cloud, no inte
 [![License: MIT](https://img.shields.io/badge/license-MIT-1D1A26)](LICENSE)
 
 [**Download**](https://github.com/Shootmewolft/iris/releases/latest) ·
-[Website](https://shootmewolft.github.io/iris/) ·
+[Website](https://iris.shootmewolft.com) ·
 [Report a bug](https://github.com/Shootmewolft/iris/issues/new) ·
 [Contribute](CONTRIBUTING.md)
 

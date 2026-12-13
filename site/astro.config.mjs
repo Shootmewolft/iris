@@ -1,8 +1,7 @@
 import { defineConfig } from "astro/config";
 
 export default defineConfig({
-  site: "https://shootmewolft.github.io",
-  base: "/iris",
+  site: "https://iris.shootmewolft.com",
   build: {
     inlineStylesheets: "never",
   },
