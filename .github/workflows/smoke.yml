@@ -1,0 +1,106 @@
+name: smoke
+
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Release tag to install
+        required: true
+      previous:
+        description: Older release tag that should offer the update
+        required: true
+  release:
+    types: [published]
+
+permissions:
+  contents: read
+
+env:
+  GH_TOKEN: ${{ github.token }}
+  TAG: ${{ inputs.tag || github.event.release.tag_name }}
+  PREVIOUS: ${{ inputs.previous }}
+
+jobs:
+  windows:
+    runs-on: windows-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        scenario: [fresh, update]
+    steps:
+      - name: Install
+        shell: pwsh
+        run: |
+          $tag = if ("${{ matrix.scenario }}" -eq "update") { $env:PREVIOUS } else { $env:TAG }
+          if (-not $tag) { Write-Output "no tag for this scenario"; exit 0 }
+          gh release download $tag -R $env:GITHUB_REPOSITORY -p '*x64-setup.exe' -D dl
+          $installer = Get-ChildItem dl -Filter *.exe | Select-Object -First 1
+          Start-Process $installer.FullName -ArgumentList '/S' -Wait
+          $dir = Join-Path $env:LOCALAPPDATA 'Iris'
+          Get-ChildItem $dir -Recurse -File | Select-Object -ExpandProperty FullName
+          $server = Get-ChildItem $dir -Recurse -Filter 'llama-server*.exe' | Select-Object -First 1
+          & $server.FullName --version
+          if (-not (Get-ChildItem $dir -Recurse -Filter 'pdfium.dll')) { throw 'pdfium.dll missing' }
+          $app = Get-ChildItem $dir -Filter '*.exe' | Where-Object { $_.Name -notmatch 'uninstall' } | Select-Object -First 1
+          Start-Process $app.FullName
+          Start-Sleep -Seconds 60
+          if (-not (Get-Process | Where-Object { $_.Path -eq $app.FullName })) { throw 'app exited' }
+          Add-Type -AssemblyName System.Windows.Forms, System.Drawing
+          $bounds = [System.Windows.Forms.Screen]::PrimaryScreen.Bounds
+          $bitmap = New-Object System.Drawing.Bitmap $bounds.Width, $bounds.Height
+          $graphics = [System.Drawing.Graphics]::FromImage($bitmap)
+          $graphics.CopyFromScreen($bounds.Location, [System.Drawing.Point]::Empty, $bounds.Size)
+          New-Item -ItemType Directory -Force shots | Out-Null
+          $bitmap.Save("shots/windows-${{ matrix.scenario }}.png")
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: windows-${{ matrix.scenario }}
+          path: shots
+          if-no-files-found: ignore
+
+  macos:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - runner: macos-latest
+            arch: aarch64
+            scenario: fresh
+          - runner: macos-15-intel
+            arch: x64
+            scenario: fresh
+          - runner: macos-latest
+            arch: aarch64
+            scenario: update
+    runs-on: ${{ matrix.runner }}
+    steps:
+      - name: Install
+        run: |
+          tag="$TAG"
+          if [ "${{ matrix.scenario }}" = update ]; then tag="$PREVIOUS"; fi
+          if [ -z "$tag" ]; then echo "no tag for this scenario"; exit 0; fi
+          gh release download "$tag" -R "$GITHUB_REPOSITORY" -p "*_${{ matrix.arch }}.dmg" -D dl
+          hdiutil attach dl/*.dmg -mountpoint /Volumes/Iris -nobrowse
+          cp -R /Volumes/Iris/Iris.app /Applications/
+          hdiutil detach /Volumes/Iris
+          xattr -w com.apple.quarantine "0081;$(printf %x "$(date +%s)");Safari;" /Applications/Iris.app
+          codesign -dv --verbose=2 /Applications/Iris.app 2>&1 || true
+          codesign --verify --deep --strict /Applications/Iris.app && echo "signature intact" || echo "signature broken"
+          spctl -a -vv /Applications/Iris.app 2>&1 || true
+          xattr -dr com.apple.quarantine /Applications/Iris.app
+          find /Applications/Iris.app -type f | sed 's|/Applications/||'
+          server="$(find /Applications/Iris.app -name 'llama-server*' -type f | head -1)"
+          "$server" --version
+          find /Applications/Iris.app -name 'libpdfium.dylib' | grep -q . || { echo "libpdfium missing"; exit 1; }
+          open /Applications/Iris.app
+          sleep 60
+          pgrep -f '/Applications/Iris.app/Contents/MacOS/' || { echo "app exited"; exit 1; }
+          mkdir -p shots
+          screencapture -x "shots/macos-${{ matrix.arch }}-${{ matrix.scenario }}.png" || true
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: macos-${{ matrix.arch }}-${{ matrix.scenario }}
+          path: shots
+          if-no-files-found: ignore
