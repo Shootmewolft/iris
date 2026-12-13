@@ -3087,7 +3087,7 @@ checksum = "007d6e6b91097094791302ccc6cd0588e0700ddac5c6829035bcd71eff4dc433"
 
 [[package]]
 name = "iris-app"
-version = "0.1.1"
+version = "0.1.2"
 dependencies = [
  "async-trait",
  "iris-domain",
@@ -3098,7 +3098,7 @@ dependencies = [
 
 [[package]]
 name = "iris-config"
-version = "0.1.1"
+version = "0.1.2"
 dependencies = [
  "iris-domain",
  "serde",
@@ -3110,7 +3110,7 @@ dependencies = [
 
 [[package]]
 name = "iris-desktop"
-version = "0.1.1"
+version = "0.1.2"
 dependencies = [
  "anyhow",
  "base64 0.22.1",
@@ -3142,7 +3142,7 @@ dependencies = [
 
 [[package]]
 name = "iris-domain"
-version = "0.1.1"
+version = "0.1.2"
 dependencies = [
  "async-trait",
  "blake3",
@@ -3153,7 +3153,7 @@ dependencies = [
 
 [[package]]
 name = "iris-engines"
-version = "0.1.1"
+version = "0.1.2"
 dependencies = [
  "async-trait",
  "candle-core",
@@ -3173,7 +3173,7 @@ dependencies = [
 
 [[package]]
 name = "iris-export"
-version = "0.1.1"
+version = "0.1.2"
 dependencies = [
  "base64 0.22.1",
  "iris-domain",
@@ -3188,7 +3188,7 @@ dependencies = [
 
 [[package]]
 name = "iris-formats"
-version = "0.1.1"
+version = "0.1.2"
 dependencies = [
  "ego-tree",
  "image",
@@ -3204,7 +3204,7 @@ dependencies = [
 
 [[package]]
 name = "iris-hardware"
-version = "0.1.1"
+version = "0.1.2"
 dependencies = [
  "iris-domain",
  "sysinfo",
@@ -3212,7 +3212,7 @@ dependencies = [
 
 [[package]]
 name = "iris-models"
-version = "0.1.1"
+version = "0.1.2"
 dependencies = [
  "async-trait",
  "iris-domain",
@@ -3229,7 +3229,7 @@ dependencies = [
 
 [[package]]
 name = "iris-ocr"
-version = "0.1.1"
+version = "0.1.2"
 dependencies = [
  "iris-domain",
  "ocrs",
@@ -3242,7 +3242,7 @@ dependencies = [
 
 [[package]]
 name = "iris-pdf"
-version = "0.1.1"
+version = "0.1.2"
 dependencies = [
  "insta",
  "iris-domain",
@@ -3255,7 +3255,7 @@ dependencies = [
 
 [[package]]
 name = "iris-store"
-version = "0.1.1"
+version = "0.1.2"
 dependencies = [
  "iris-domain",
  "rusqlite",
